@@ -174,7 +174,7 @@
 
         <div class="detail-color-split">
           <div class="detail-color-photo">
-            <img src="./assets/detail/bobo-colors.jpg" alt="침실 원목 협탁 위에 나란히 놓인 갈색과 흰색 보보 랜턴" />
+            <img src="./assets/detail/bobo-colors.jpg?v=2" alt="침실 원목 협탁 위에 나란히 놓인 갈색과 흰색 보보 랜턴" />
           </div>
           <div class="detail-color-cards">
             <article class="detail-color-card">
@@ -183,7 +183,7 @@
                 <h3>01. 갈색 (우드 브라운 · Wood Brown)</h3>
                 <p>
                   깊은 코코아 브라운 머리·날개 깃털과 따뜻한 크림 복부 펠트가 어우러진 오리지널 컬러입니다.
-                  천연 호두나무 아치 손잡이와 가장 클래식하게 어우러지며 숲속 오두막 같은 안정감을 전합니다.
+                  천연 호두나무(월넛) 아치 손잡이와 가장 클래식하게 어우러지며 숲속 오두막 같은 안정감을 전합니다.
                 </p>
               </div>
             </article>
@@ -193,8 +193,8 @@
               <div>
                 <h3>02. 흰색 (스노우 화이트 · Snow White)</h3>
                 <p>
-                  부드러운 눈송이를 닮은 크림 아이보리 펠트로 마감된 화이트 에디션입니다.
-                  밝은 우드 가구, 화이트 침구, 베이지 패브릭 인테리어에 두었을 때 공간을 한층 화사하고 포근하게 밝혀 줍니다.
+                  부드러운 눈송이를 닮은 스노우 화이트 펠트와 차분한 <strong>회색 계열 애쉬 우드 손잡이</strong>가 어우러진 화이트 에디션입니다.
+                  밝은 우드 가구, 화이트 침구, 모던 인테리어에 두었을 때 공간을 한층 화사하고 포근하게 밝혀 줍니다.
                 </p>
               </div>
             </article>
@@ -517,16 +517,16 @@
           { label: "측면", src: "./assets/owl-side.png" },
           { label: "후면", src: "./assets/owl-back.png" },
           { label: "3면 도안", src: "./부엉이 샘플.png" },
-          { label: "컬러 비교", src: "./assets/detail/bobo-colors.jpg" },
+          { label: "컬러 비교", src: "./assets/detail/bobo-colors.jpg?v=2" },
           { label: "스피커 결합", src: "./assets/detail/bobo-stump-speaker.jpg" },
           { label: "휴대 연출", src: "./assets/detail/bobo-carry.jpg" }
         ],
         white: [
-          { label: "반측면(화이트)", src: "./assets/detail/bobo-white-solo.jpg" },
-          { label: "정면(화이트)", src: "./assets/detail/owl-white-front.png" },
-          { label: "후면(화이트)", src: "./assets/detail/owl-white-back.png" },
+          { label: "반측면(화이트)", src: "./assets/detail/bobo-white-solo.jpg?v=2" },
+          { label: "정면(화이트)", src: "./assets/detail/owl-white-front.png?v=2" },
+          { label: "후면(화이트)", src: "./assets/detail/owl-white-back.png?v=2" },
           { label: "감성 연출", src: "./assets/detail/bobo-lifestyle.jpg" },
-          { label: "컬러 비교", src: "./assets/detail/bobo-colors.jpg" },
+          { label: "컬러 비교", src: "./assets/detail/bobo-colors.jpg?v=2" },
           { label: "스피커 결합", src: "./assets/detail/bobo-stump-speaker.jpg" }
         ]
       };
@@ -585,7 +585,7 @@
           b.classList.toggle("is-active", b.dataset.fur === fur);
         });
         document.getElementById("lightLabImg").src =
-          fur === "brown" ? "./assets/owl-front.png" : "./assets/detail/owl-white-front.png";
+          fur === "brown" ? "./assets/owl-front.png" : "./assets/detail/owl-white-front.png?v=2";
         renderThumbs(0);
         updateStageBadge();
         if (scrollTopGallery) {

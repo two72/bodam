@@ -400,8 +400,9 @@ a {
 
 .hero-section__title {
   margin: 0;
-  font-size: 22px;
-  font-weight: 800;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", "바탕", serif;
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--brown-dark);
 }
@@ -1058,6 +1059,12 @@ a {
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--brown-dark);
+}
+
+#special-gift .section-title,
+#new-best .section-title {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", "바탕", serif;
+  font-weight: 700;
 }
 
 .filter-chip {
