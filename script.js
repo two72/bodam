@@ -1190,7 +1190,7 @@
   // 4. Category Strip Filtering & Scroll
   const FILTER_NAMES = {
     all: "전체 상품",
-    owl: "보보 랜턴 (AR 전용)",
+    owl: "보보 랜턴",
     tech: "스피커·충전독",
     fragrance: "디퓨저·향기",
     desk: "시계·수납·서재",
@@ -1580,6 +1580,32 @@
   $("#searchOpenBtn").addEventListener("click", () => {
     $("#searchModal").hidden = false;
     $("#searchInput").focus();
+  });
+
+  $$("[data-open-search]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $("#mobileNav").hidden = true;
+      $("#searchModal").hidden = false;
+      $("#searchInput").focus();
+    });
+  });
+
+  $$("[data-open-mypage]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $("#mobileNav").hidden = true;
+      showToast("마이페이지 · 로그인 후 적립금 3,000원 및 회원 혜택을 확인하실 수 있습니다 (데모)");
+    });
+  });
+
+  $$("[data-open-orders]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $("#mobileNav").hidden = true;
+      if (state.cart.length > 0) {
+        openCart();
+      } else {
+        showToast("주문 조회 · 현재 진행 중인 주문 내역이 없습니다 (데모)");
+      }
+    });
   });
 
   $("#searchCloseBtn").addEventListener("click", () => {
