@@ -10,7 +10,7 @@ let resolvedModelBasePromise = null;
 async function resolveModelBasePath() {
   if (resolvedModelBasePromise) return resolvedModelBasePromise;
   resolvedModelBasePromise = (async () => {
-    for (const base of ["./assets/models", "./models"]) {
+    for (const base of ["./models", "./assets/models"]) {
       try {
         const res = await fetch(`${base}/bobo-meta.json${MODEL_VER}`);
         if (res.ok) return base;
@@ -275,10 +275,15 @@ function createBoboAssembly(assets, options = {}) {
     eyePivots.push(pivot);
   });
 
-  function applyLightingState({ bodyOn, bodyBrightness, eyeOn, eyeBrightness, eyeAngle, isNight }) {
+  function applyLightingState({ bodyOn, bodyBrightness, eyeOn, eyeBrightness, eyeAngle, isNight, eyeColorMode = "yellow" }) {
     const bNorm = bodyOn ? Math.max(0, Math.min(1, bodyBrightness / 100)) : 0;
     const eNorm = eyeOn ? Math.max(0, Math.min(1, eyeBrightness / 100)) : 0;
     const nightBoost = isNight ? 1.45 : 1.0;
+
+    const isWhiteLight = eyeColorMode === "white";
+    uniforms.uEyeColor.value.setHex(isWhiteLight ? 0xf2f7ff : 0xfff1a8);
+    beamMat.uniforms.uColor.value.setHex(isWhiteLight ? 0xddeaff : 0xffe89e);
+    eyeSpots.forEach((s) => s.color.setHex(isWhiteLight ? 0xf0f6ff : 0xfff0b3));
 
     uniforms.uBodyIntensity.value = bNorm * 0.92 * nightBoost;
     uniforms.uEyeIntensity.value = eNorm * 2.1 * nightBoost;
@@ -309,11 +314,13 @@ const studioState = {
   initialized: false,
   open: false,
   ambience: "warm",
+  level: 2,
   bodyOn: true,
   bodyBrightness: 65,
   eyeOn: true,
   eyeBrightness: 85,
-  eyeAngle: 15
+  eyeAngle: 15,
+  eyeColorMode: "yellow"
 };
 
 let studioCtx = null;
@@ -352,7 +359,7 @@ async function init3dStudio() {
   const width = Math.max(300, wrap.clientWidth);
   const height = Math.max(300, wrap.clientHeight);
   const camera = new THREE.PerspectiveCamera(36, width / height, 0.02, 10);
-  camera.position.set(0.14, 0.145, 0.42);
+  camera.position.set(0.22, 0.145, 0.37);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -406,11 +413,12 @@ async function init3dStudio() {
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.07;
+  controls.dampingFactor = 0.08;
+  controls.rotateSpeed = 0.95;
   controls.enablePan = false;
   controls.minDistance = 0.24;
   controls.maxDistance = 0.92;
-  controls.minPolarAngle = 0.2;
+  controls.minPolarAngle = 0.16;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.target.set(0, 0.105, 0);
   controls.update();
@@ -463,7 +471,8 @@ async function init3dStudio() {
           eyeOn: studioState.eyeOn,
           eyeBrightness: studioState.eyeBrightness,
           eyeAngle: studioState.eyeAngle,
-          isNight
+          isNight,
+          eyeColorMode: studioState.eyeColorMode
         });
       }
     }
@@ -544,6 +553,36 @@ function syncStudioControlsUI() {
     btn.classList.toggle("is-active", btn.dataset.studioEnv === studioState.ambience);
   });
 
+  $$("[data-studio-level]").forEach((btn) => {
+    btn.classList.toggle("is-active", Number(btn.dataset.studioLevel) === studioState.level);
+  });
+
+  $$("[data-studio-light-color]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.studioLightColor === studioState.eyeColorMode);
+  });
+
+  const hudSvg = $("#studioHudSvg");
+  const hudCap = $("#studioHudCaption");
+  if (hudSvg) {
+    const lit = studioState.level > 0 && studioState.eyeOn;
+    const isWhite = studioState.eyeColorMode === "white";
+    const glowFill = isWhite ? "#EAF3FF" : "#FFEFA8";
+    const coneFill = isWhite ? "rgba(218, 236, 255, 0.45)" : "rgba(255, 226, 130, 0.48)";
+    hudSvg.innerHTML = `
+      <g transform="translate(52, 43)">
+        <circle cx="0" cy="0" r="24" fill="#F2ECE2" stroke="#8C7463" stroke-width="1.5"/>
+        <g transform="rotate(${studioState.eyeAngle})">
+          ${lit ? `<polygon points="10,-11 54,-22 54,22 10,11" fill="${coneFill}"/>` : ""}
+          <circle cx="3" cy="0" r="15" fill="${lit ? glowFill : "#E2DBD0"}" stroke="#A69484" stroke-width="1.2"/>
+          <path d="M-12,-4 A16,16 0 0,1 14,-11 L16,0 L-12,0 Z" fill="#6D4B38" opacity="0.88"/>
+        </g>
+      </g>
+    `;
+  }
+  if (hudCap) {
+    hudCap.textContent = `눈꺼풀 틸트 ${studioState.eyeAngle > 0 ? "+" + studioState.eyeAngle : studioState.eyeAngle}°`;
+  }
+
   if (studioCtx) studioCtx.syncAll();
 }
 
@@ -574,9 +613,14 @@ function setExpTab(tab) {
 
   if (nextTab === "3d") {
     stopCameraStream();
-    if (typeof window.syncBoboSimulators === "function") {
-      window.syncBoboSimulators();
-    }
+    init3dStudio().then(() => {
+      requestAnimationFrame(() => {
+        if (studioCtx) {
+          studioCtx.resize();
+          studioCtx.syncAll();
+        }
+      });
+    });
   } else {
     setArMode(arExpState.mode || "native");
   }
@@ -1098,7 +1142,43 @@ function bindEvents() {
     btn.addEventListener("click", () => {
       studioState.eyeAngle = Number(btn.dataset.eyeAngle);
       studioState.eyeOn = true;
+      if (studioState.level === 0) studioState.level = 2;
       if (studioState.eyeBrightness === 0) studioState.eyeBrightness = 85;
+      syncStudioControlsUI();
+    });
+  });
+
+  $$("[data-studio-level]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const lvl = Number(btn.dataset.studioLevel);
+      studioState.level = lvl;
+      if (lvl === 0) {
+        studioState.bodyOn = false;
+        studioState.eyeOn = false;
+        studioState.bodyBrightness = 0;
+        studioState.eyeBrightness = 0;
+      } else {
+        const map = { 1: [32, 42], 2: [65, 85], 3: [95, 100] };
+        const [bVal, eVal] = map[lvl] || [65, 85];
+        studioState.bodyOn = true;
+        studioState.eyeOn = true;
+        studioState.bodyBrightness = bVal;
+        studioState.eyeBrightness = eVal;
+      }
+      syncStudioControlsUI();
+    });
+  });
+
+  $$("[data-studio-light-color]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      studioState.eyeColorMode = btn.dataset.studioLightColor === "white" ? "white" : "yellow";
+      if (studioState.level === 0) {
+        studioState.level = 2;
+        studioState.bodyOn = true;
+        studioState.eyeOn = true;
+        studioState.bodyBrightness = 65;
+        studioState.eyeBrightness = 85;
+      }
       syncStudioControlsUI();
     });
   });

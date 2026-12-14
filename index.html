@@ -399,86 +399,73 @@
         </button>
       </div>
 
-      <!-- Tab 1: 3D (Drag-to-Rotate 360° + Eye-Light & Angle Simulator) -->
+      <!-- Tab 1: 3D (Real Three.js WebGL 360° OrbitControls + Eye-Light & Angle Simulator) -->
       <div class="bobo-exp-tab-pane bobo-sim-modal-body" id="expPane3d" role="tabpanel" aria-labelledby="expTab3d">
-        <div class="experience-card" data-sim-root="modal">
-          <div class="experience-visual" data-sim-stage data-sim-drag data-level="2" data-view="side">
-            <div class="room-wash" data-sim-wash></div>
-
-            <div class="eye-mech-hud" aria-label="구형 눈꺼풀 구조 단면">
-              <div class="eye-mech-hud__title">SPHERE &amp; EYELID</div>
-              <svg viewBox="0 0 110 86" class="eye-mech-hud__svg" data-sim-hud-svg aria-hidden="true"></svg>
-              <div class="eye-mech-hud__caption" data-sim-hud-caption>눈꺼풀 틸트 +15°</div>
+        <div class="experience-card">
+          <div class="bobo-3d-viewport" id="bobo3dViewport" data-ambience="warm">
+            <div id="bobo3dCanvasWrap" class="bobo-3d-canvas-wrap"></div>
+            <div class="bobo-3d-loading" id="bobo3dLoading">
+              <span id="bobo3dLoadingText">3D 보보 랜턴 불러오는 중...</span>
             </div>
 
-            <div class="owl-spin3d" data-sim-spin3d>
-              <div class="owl-flip" data-sim-flip>
-                <div class="owl-stage-box">
-                  <img src="./assets/owl-side.png" alt="보보 랜턴 블루투스 무선 스피커 시뮬레이터" data-sim-img draggable="false" />
-                  <div class="owl-light-layer" data-sim-layer aria-hidden="true"></div>
-                </div>
+            <div class="bobo-3d-top-hud">
+              <div class="eye-mech-hud" aria-label="구형 눈꺼풀 구조 단면" style="position:static;">
+                <div class="eye-mech-hud__title">SPHERE &amp; EYELID</div>
+                <svg viewBox="0 0 110 86" class="eye-mech-hud__svg" id="studioHudSvg" aria-hidden="true"></svg>
+                <div class="eye-mech-hud__caption" id="studioHudCaption">눈꺼풀 틸트 +15°</div>
+              </div>
+              <div class="bobo-3d-env-pills" role="group" aria-label="실내 조명 환경">
+                <button type="button" class="bobo-env-pill is-active" data-studio-env="warm">따뜻한 실내</button>
+                <button type="button" class="bobo-env-pill" data-studio-env="night">취침 모드</button>
               </div>
             </div>
 
-            <div class="sim-drag-pill" data-sim-drag-pill>
-              <span>↔ 좌우 드래그로 360° 회전</span>
-              <strong data-sim-rot-label>270° · 좌측 측면</strong>
+            <div class="bobo-3d-drag-hint">
+              ↔ 마우스로 좌우·상하 360° 3D 회전 · 휠 확대/축소
             </div>
           </div>
 
           <div class="experience-info">
-            <span class="eyebrow">SPHERICAL EYE &amp; EYELID MECHANISM</span>
-            <h2 class="experience-title">구형 눈과 눈꺼풀로<br />빛의 각도를 조절하세요</h2>
+            <span class="eyebrow">REAL-TIME 3D VIEWER</span>
+            <h2 class="experience-title">360° 입체 3D로 보보 랜턴의<br />형태와 빛 각도를 살펴보세요</h2>
             <p class="experience-desc">
-              보보 랜턴을 <strong>마우스로 누른 채 좌우로 드래그</strong>하면 360° 각도를 자유롭게 돌려볼 수 있습니다.
-              소켓 안쪽의 <strong>입체 구형 프로스트 렌즈</strong>와 <strong>가동형 눈꺼풀</strong>이 함께 회전하며 빛 방향을 제어합니다.
+              보보 랜턴 3D 모델을 <strong>마우스로 누른 채 좌우·상하로 자유롭게 드래그</strong>하면 입체 형태 그대로 부드럽게 회전합니다.
+              눈꺼풀 각도·밝기·조명 색상 변화도 실시간으로 확인할 수 있습니다.
             </p>
 
             <div class="dimming-panel">
               <div class="panel-head-row">
                 <span class="dimming-panel__label">눈빛 조사 각도 조절</span>
-                <strong class="angle-readout" data-sim-angle-readout>아래쪽 +15° (무드·수면)</strong>
+                <strong class="angle-readout" id="studioEyeAngleVal">아래쪽 +15° (무드·수면)</strong>
               </div>
-              <input type="range" data-sim-angle-slider class="angle-slider" min="-35" max="35" step="1" value="15" aria-label="눈빛 조명 각도" />
+              <input type="range" id="studioEyeAngle" class="angle-slider" min="-35" max="35" step="1" value="15" aria-label="눈빛 조명 각도" />
               <div class="angle-presets">
-                <button type="button" class="preset-btn" data-angle="-28">위쪽 -28° (간접등)</button>
-                <button type="button" class="preset-btn" data-angle="0">정면 0° (직진)</button>
-                <button type="button" class="preset-btn is-active" data-angle="15">아래쪽 +15° (수면)</button>
-                <button type="button" class="preset-btn" data-angle="32">바닥 +32° (독서)</button>
+                <button type="button" class="preset-btn" data-eye-angle="-28">위쪽 -28° (간접등)</button>
+                <button type="button" class="preset-btn" data-eye-angle="0">정면 0° (직진)</button>
+                <button type="button" class="preset-btn is-active" data-eye-angle="15">아래쪽 +15° (수면)</button>
+                <button type="button" class="preset-btn" data-eye-angle="32">바닥 +32° (독서)</button>
               </div>
             </div>
 
             <div class="dimming-panel">
               <div class="dimming-panel__label">터치 밝기 단계</div>
               <div class="dimming-buttons" role="group" aria-label="조명 밝기 단계">
-                <button type="button" class="dim-btn" data-level="0">OFF</button>
-                <button type="button" class="dim-btn" data-level="1">1단 · 수면</button>
-                <button type="button" class="dim-btn is-active" data-level="2">2단 · 무드</button>
-                <button type="button" class="dim-btn" data-level="3">3단 · 독서</button>
+                <button type="button" class="dim-btn" data-studio-level="0">OFF</button>
+                <button type="button" class="dim-btn" data-studio-level="1">1단 · 수면</button>
+                <button type="button" class="dim-btn is-active" data-studio-level="2">2단 · 무드</button>
+                <button type="button" class="dim-btn" data-studio-level="3">3단 · 독서</button>
               </div>
             </div>
 
-            <div class="palette-notes">
-              <div class="palette-item">
-                <span class="swatch swatch--brown"></span>
-                <div>
-                  <strong>Warm Brown</strong>
-                  <p>천연 월넛 핸들 &amp; 코코아 브라운 펠트 바디</p>
-                </div>
-              </div>
-              <div class="palette-item">
-                <span class="swatch swatch--yellow"></span>
-                <div>
-                  <strong>Cozy Yellow</strong>
-                  <p>두 눈에서 뻗어나오는 2700K 옐로우 광원 &amp; 부리·발 포인트</p>
-                </div>
-              </div>
-              <div class="palette-item">
-                <span class="swatch swatch--white"></span>
-                <div>
-                  <strong>Pure White</strong>
-                  <p>눈부심을 걸러주는 프로스트 화이트 아이 렌즈 &amp; 크림 배</p>
-                </div>
+            <div class="dimming-panel">
+              <div class="dimming-panel__label">눈 조명 색상</div>
+              <div class="detail-swatch-row">
+                <button type="button" class="detail-choice-btn is-active" data-studio-light-color="yellow">
+                  <span class="detail-dot detail-dot--yellow-light"></span>옐로우 (2700K)
+                </button>
+                <button type="button" class="detail-choice-btn" data-studio-light-color="white">
+                  <span class="detail-dot detail-dot--white-light"></span>화이트 (5500K)
+                </button>
               </div>
             </div>
           </div>
