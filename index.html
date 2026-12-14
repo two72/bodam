@@ -41,14 +41,13 @@
 
       <a href="#" class="brand-logo" aria-label="BODAM 홈으로">
         <span class="brand-logo__mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="10.5" y="14.5" width="3" height="6.2" rx="1.3" fill="#5C4033"/>
-            <path d="M12 15.8L9.6 13.7" stroke="#5C4033" stroke-width="1.3" stroke-linecap="round"/>
-            <circle cx="8.2" cy="11.2" r="4.2" fill="#6F9460"/>
-            <circle cx="15.8" cy="11.2" r="4.2" fill="#6F9460"/>
-            <circle cx="12" cy="7.6" r="5.1" fill="#82A871"/>
-            <circle cx="14.2" cy="7.2" r="1.35" fill="#F6C945"/>
-            <path d="M7.5 20.8H16.5" stroke="#A47E65" stroke-width="1.5" stroke-linecap="round"/>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.2C12.3 3.4 13.1 4.1 14 4.5" stroke="#4F3524" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 4.3C8.5 4.3 5.6 7.4 5.3 11.4C5 15.6 7.9 20.6 12 21.8C16.1 20.6 19 15.6 18.7 11.4C18.4 7.4 15.5 4.3 12 4.3Z" fill="#4F3524"/>
+            <path d="M8.1 8.9C9.4 9.9 10.9 10.3 12 10.3C13.1 10.3 14.6 9.9 15.9 8.9" stroke="#FDF2D1" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M6.8 12.6C8.4 13.8 10.3 14.4 12 14.4C13.7 14.4 15.6 13.8 17.2 12.6" stroke="#FDF2D1" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M8.1 16.4C9.4 17.4 10.8 17.9 12 17.9C13.2 17.9 14.6 17.4 15.9 16.4" stroke="#FDF2D1" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M12 6.8V19.2" stroke="#FDF2D1" stroke-width="1.15" stroke-linecap="round" opacity="0.85"/>
           </svg>
         </span>
         <span class="brand-logo__text">BODAM</span>
@@ -81,6 +80,39 @@
   </header>
 
   <main>
+    <!-- 2.5 Signature Product Commercial Video Banner -->
+    <section class="signature-ad" id="signature-ad" aria-label="보담 시그니처 광고">
+      <div class="container">
+        <div class="signature-ad__card">
+          <div class="signature-ad__copy">
+            <span class="signature-ad__eyebrow">BODAM SIGNATURE FILM</span>
+            <h2 class="signature-ad__title">보담의 시그니처 제품,<br />보보 랜턴</h2>
+            <p class="signature-ad__desc">
+              포근한 울 펠트와 천연 월넛 손잡이, 그리고 나무 밑둥 블루투스 스피커가 어우러져
+              하루 끝 침실에 고요한 숲의 온기를 채워줍니다.
+            </p>
+            <div class="signature-ad__actions">
+              <a href="./detail.html" class="btn-primary">상세페이지 보기</a>
+              <button type="button" class="btn-secondary" data-open-3d-studio>3D 보기</button>
+            </div>
+          </div>
+
+          <div class="signature-ad__video-wrap">
+            <video
+              class="signature-ad__video"
+              src="./assets/bobo-signature-ad.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+            ></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. Hero New Products Showcase Carousel -->
     <section class="hero-section" id="new-products" aria-label="신제품 소개">
       <div class="hero-carousel-wrap">
@@ -399,73 +431,84 @@
         </button>
       </div>
 
-      <!-- Tab 1: 3D (Real Three.js WebGL 360° OrbitControls + Eye-Light & Angle Simulator) -->
+      <!-- Tab 1: 3D (Button-Selected Multi-Angle Viewer + Eye-Light & Angle Simulator, no GLB) -->
       <div class="bobo-exp-tab-pane bobo-sim-modal-body" id="expPane3d" role="tabpanel" aria-labelledby="expTab3d">
-        <div class="experience-card">
-          <div class="bobo-3d-viewport" id="bobo3dViewport" data-ambience="warm">
-            <div id="bobo3dCanvasWrap" class="bobo-3d-canvas-wrap"></div>
-            <div class="bobo-3d-loading" id="bobo3dLoading">
-              <span id="bobo3dLoadingText">3D 보보 랜턴 불러오는 중...</span>
+        <div class="experience-card" data-sim-root="modal">
+          <div class="experience-visual" data-sim-stage data-level="2" data-view="side">
+            <div class="room-wash" data-sim-wash></div>
+
+            <div class="eye-mech-hud" aria-label="구형 눈꺼풀 구조 단면">
+              <div class="eye-mech-hud__title">SPHERE &amp; EYELID</div>
+              <svg viewBox="0 0 110 86" class="eye-mech-hud__svg" data-sim-hud-svg aria-hidden="true"></svg>
+              <div class="eye-mech-hud__caption" data-sim-hud-caption>눈꺼풀 틸트 +15°</div>
             </div>
 
-            <div class="bobo-3d-top-hud">
-              <div class="eye-mech-hud" aria-label="구형 눈꺼풀 구조 단면" style="position:static;">
-                <div class="eye-mech-hud__title">SPHERE &amp; EYELID</div>
-                <svg viewBox="0 0 110 86" class="eye-mech-hud__svg" id="studioHudSvg" aria-hidden="true"></svg>
-                <div class="eye-mech-hud__caption" id="studioHudCaption">눈꺼풀 틸트 +15°</div>
-              </div>
-              <div class="bobo-3d-env-pills" role="group" aria-label="실내 조명 환경">
-                <button type="button" class="bobo-env-pill is-active" data-studio-env="warm">따뜻한 실내</button>
-                <button type="button" class="bobo-env-pill" data-studio-env="night">취침 모드</button>
-              </div>
+            <div class="owl-stage-box">
+              <img src="./assets/owl-side.png" alt="보보 랜턴 블루투스 무선 스피커 시뮬레이터" data-sim-img draggable="false" />
+              <div class="owl-light-layer" data-sim-layer aria-hidden="true"></div>
             </div>
 
-            <div class="bobo-3d-drag-hint">
-              ↔ 마우스로 좌우·상하 360° 3D 회전 · 휠 확대/축소
+            <div class="experience-view-pills" role="group" aria-label="제품 각도 선택">
+              <button type="button" class="view-pill is-active" data-sim-view="side">측면</button>
+              <button type="button" class="view-pill" data-sim-view="semi">반측면</button>
+              <button type="button" class="view-pill" data-sim-view="front">정면</button>
+              <button type="button" class="view-pill" data-sim-view="back">후면</button>
             </div>
           </div>
 
           <div class="experience-info">
-            <span class="eyebrow">REAL-TIME 3D VIEWER</span>
-            <h2 class="experience-title">360° 입체 3D로 보보 랜턴의<br />형태와 빛 각도를 살펴보세요</h2>
+            <span class="eyebrow">SPHERICAL EYE &amp; EYELID MECHANISM</span>
+            <h2 class="experience-title">구형 눈과 눈꺼풀로<br />빛의 각도를 조절하세요</h2>
             <p class="experience-desc">
-              보보 랜턴 3D 모델을 <strong>마우스로 누른 채 좌우·상하로 자유롭게 드래그</strong>하면 입체 형태 그대로 부드럽게 회전합니다.
-              눈꺼풀 각도·밝기·조명 색상 변화도 실시간으로 확인할 수 있습니다.
+              하단 각도 버튼(측면 · 반측면 · 정면 · 후면)을 눌러 보보 랜턴의 입체 비율을 살펴보고,
+              소켓 안쪽의 <strong>구형 프로스트 렌즈</strong>와 <strong>가동형 눈꺼풀</strong> 각도를 조절해 보세요.
             </p>
 
             <div class="dimming-panel">
               <div class="panel-head-row">
                 <span class="dimming-panel__label">눈빛 조사 각도 조절</span>
-                <strong class="angle-readout" id="studioEyeAngleVal">아래쪽 +15° (무드·수면)</strong>
+                <strong class="angle-readout" data-sim-angle-readout>아래쪽 +15° (무드·수면)</strong>
               </div>
-              <input type="range" id="studioEyeAngle" class="angle-slider" min="-35" max="35" step="1" value="15" aria-label="눈빛 조명 각도" />
+              <input type="range" data-sim-angle-slider class="angle-slider" min="-35" max="35" step="1" value="15" aria-label="눈빛 조명 각도" />
               <div class="angle-presets">
-                <button type="button" class="preset-btn" data-eye-angle="-28">위쪽 -28° (간접등)</button>
-                <button type="button" class="preset-btn" data-eye-angle="0">정면 0° (직진)</button>
-                <button type="button" class="preset-btn is-active" data-eye-angle="15">아래쪽 +15° (수면)</button>
-                <button type="button" class="preset-btn" data-eye-angle="32">바닥 +32° (독서)</button>
+                <button type="button" class="preset-btn" data-angle="-28">위쪽 -28° (간접등)</button>
+                <button type="button" class="preset-btn" data-angle="0">정면 0° (직진)</button>
+                <button type="button" class="preset-btn is-active" data-angle="15">아래쪽 +15° (수면)</button>
+                <button type="button" class="preset-btn" data-angle="32">바닥 +32° (독서)</button>
               </div>
             </div>
 
             <div class="dimming-panel">
               <div class="dimming-panel__label">터치 밝기 단계</div>
               <div class="dimming-buttons" role="group" aria-label="조명 밝기 단계">
-                <button type="button" class="dim-btn" data-studio-level="0">OFF</button>
-                <button type="button" class="dim-btn" data-studio-level="1">1단 · 수면</button>
-                <button type="button" class="dim-btn is-active" data-studio-level="2">2단 · 무드</button>
-                <button type="button" class="dim-btn" data-studio-level="3">3단 · 독서</button>
+                <button type="button" class="dim-btn" data-level="0">OFF</button>
+                <button type="button" class="dim-btn" data-level="1">1단 · 수면</button>
+                <button type="button" class="dim-btn is-active" data-level="2">2단 · 무드</button>
+                <button type="button" class="dim-btn" data-level="3">3단 · 독서</button>
               </div>
             </div>
 
-            <div class="dimming-panel">
-              <div class="dimming-panel__label">눈 조명 색상</div>
-              <div class="detail-swatch-row">
-                <button type="button" class="detail-choice-btn is-active" data-studio-light-color="yellow">
-                  <span class="detail-dot detail-dot--yellow-light"></span>옐로우 (2700K)
-                </button>
-                <button type="button" class="detail-choice-btn" data-studio-light-color="white">
-                  <span class="detail-dot detail-dot--white-light"></span>화이트 (5500K)
-                </button>
+            <div class="palette-notes">
+              <div class="palette-item">
+                <span class="swatch swatch--brown"></span>
+                <div>
+                  <strong>Warm Brown</strong>
+                  <p>천연 월넛 핸들 &amp; 코코아 브라운 펠트 바디</p>
+                </div>
+              </div>
+              <div class="palette-item">
+                <span class="swatch swatch--yellow"></span>
+                <div>
+                  <strong>Cozy Yellow</strong>
+                  <p>두 눈에서 뻗어나오는 2700K 옐로우 광원 &amp; 부리·발 포인트</p>
+                </div>
+              </div>
+              <div class="palette-item">
+                <span class="swatch swatch--white"></span>
+                <div>
+                  <strong>Pure White</strong>
+                  <p>눈부심을 걸러주는 프로스트 화이트 아이 렌즈 &amp; 크림 배</p>
+                </div>
               </div>
             </div>
           </div>
@@ -489,7 +532,7 @@
             <model-viewer
               id="boboModelViewer"
               class="bobo-model-viewer"
-              src="./assets/models/bobo-lantern.glb?v=2"
+              data-src="./models/bobo-lantern.glb?v=2"
               alt="보보 랜턴 블루투스 무선 스피커 3D 모델"
               ar
               ar-modes="webxr scene-viewer quick-look"

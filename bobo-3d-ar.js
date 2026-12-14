@@ -613,14 +613,9 @@ function setExpTab(tab) {
 
   if (nextTab === "3d") {
     stopCameraStream();
-    init3dStudio().then(() => {
-      requestAnimationFrame(() => {
-        if (studioCtx) {
-          studioCtx.resize();
-          studioCtx.syncAll();
-        }
-      });
-    });
+    if (typeof window.syncBoboSimulators === "function") {
+      window.syncBoboSimulators();
+    }
   } else {
     setArMode(arExpState.mode || "native");
   }
@@ -1035,6 +1030,10 @@ function setArMode(mode) {
     startLiveCameraAr();
   } else {
     stopCameraStream();
+    const mv = $("#boboModelViewer");
+    if (mv && !mv.getAttribute("src") && mv.dataset.src) {
+      mv.setAttribute("src", mv.dataset.src);
+    }
     detectArEnvironment();
   }
 }
@@ -1312,10 +1311,4 @@ syncStudioControlsUI();
 if (new URLSearchParams(window.location.search).get("open") === "3d") {
   open3dStudio();
 }
-resolveModelBasePath().then((base) => {
-  const mv = $("#boboModelViewer");
-  const modelUrl = `${base}/bobo-lantern.glb${MODEL_VER}`;
-  if (mv && mv.getAttribute("src") !== modelUrl) {
-    mv.setAttribute("src", modelUrl);
-  }
-});
+// Lazy-load model only if AR tab is explicitly opened (3D tab uses crisp photo + angle button simulator without .glb)
