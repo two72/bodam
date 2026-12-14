@@ -16,6 +16,7 @@
       price: 74800,
       origPrice: 88000,
       img: "./assets/owl-semi-side.png",
+      sceneImg: "./assets/scenes/scene-nightstand.jpg",
       owlViews: true,
       highlights: [
         "구형 프로스트 렌즈 + 가동형 눈꺼풀 (±35° 눈빛 각도 조절)",
@@ -36,6 +37,7 @@
       price: 89000,
       origPrice: 102000,
       img: "./assets/products/koala-speaker.png?v=2",
+      sceneImg: "./assets/scenes/scene-shelf.jpg",
       owlViews: false,
       highlights: [
         "360° 풀레인지 사운드 & 패브릭 어쿠스틱 그릴",
@@ -56,6 +58,7 @@
       price: 38700,
       origPrice: 43000,
       img: "./assets/products/acorn-diffuser.png",
+      sceneImg: "./assets/scenes/scene-table.jpg",
       owlViews: false,
       highlights: [
         "시더우드 · 샌달우드 · 화이트 머스크 시그니처 블렌드 (120ml)",
@@ -76,6 +79,7 @@
       price: 36500,
       origPrice: 43000,
       img: "./assets/products/chick-clock.png?v=3",
+      sceneImg: "./assets/scenes/scene-desk.jpg",
       owlViews: false,
       highlights: [
         "초침 소리가 들리지 않는 저소음 스윕 무브먼트",
@@ -96,6 +100,7 @@
       price: 43200,
       origPrice: 48000,
       img: "./assets/products/mushroom-tray.png?v=3",
+      sceneImg: "./assets/scenes/scene-desk.jpg",
       owlViews: false,
       highlights: [
         "뚜껑을 닫아 먼지 없이 보관하는 투피스 수납 구조",
@@ -116,6 +121,7 @@
       price: 41300,
       origPrice: 47000,
       img: "./assets/products/hedgehog-bookend.png?v=2",
+      sceneImg: "./assets/scenes/scene-nightstand.jpg",
       owlViews: false,
       highlights: [
         "하단 스틸 웨이트 내장으로 두꺼운 양장본도 안정적 고정",
@@ -136,6 +142,7 @@
       price: 38200,
       origPrice: 45000,
       img: "./assets/products/mooncloud-mug.png?v=3",
+      sceneImg: "./assets/scenes/scene-shelf.jpg",
       owlViews: false,
       highlights: [
         "도톰한 무광 스톤웨어 머그 2종 + 월넛 우드 뚜껑 & 핸들",
@@ -156,6 +163,7 @@
       price: 28000,
       origPrice: 28000,
       img: "./assets/products/bunny-dock.png?v=2",
+      sceneImg: "./assets/scenes/scene-table.jpg",
       owlViews: false,
       highlights: [
         "15W 고속 무선 충전 코일 & 브라스 링 가이드",
@@ -1197,9 +1205,20 @@
     living: "티웨어·리빙"
   };
 
+  function syncSearchInputs() {
+    const q = state.searchQuery;
+    const modalInput = $("#searchInput");
+    const gridInput = $("#gridSearchInput");
+    const clearBtn = $("#gridSearchClearBtn");
+    if (modalInput && modalInput.value !== q) modalInput.value = q;
+    if (gridInput && gridInput.value !== q) gridInput.value = q;
+    if (clearBtn) clearBtn.hidden = !q.trim();
+  }
+
   function setFilter(filterKey, shouldScroll = false) {
     state.filter = filterKey;
     state.searchQuery = "";
+    syncSearchInputs();
     $("#activeFilterLabel").textContent = FILTER_NAMES[filterKey] || "전체 상품";
     $$(".cat-item[data-filter]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.filter === filterKey);
@@ -1248,7 +1267,7 @@
       .map(
         (p) => `
       <article class="product-card" data-id="${p.id}">
-        <div class="product-card__media ${p.tone}" data-open="${p.id}">
+        <div class="product-card__media ${p.tone} ${p.sceneImg ? "product-card__media--scene" : ""}" ${p.sceneImg ? `style="background-image:url('${p.sceneImg}')"` : ""} data-open="${p.id}">
           <span class="product-pill ${p.badgeYellow ? "product-pill--yellow" : ""}">${p.badge}</span>
           <img src="${p.img}" alt="${p.title}" />
         </div>
@@ -1616,21 +1635,39 @@
     if (e.target === $("#searchModal")) $("#searchModal").hidden = true;
   });
 
-  $("#searchInput").addEventListener("input", (e) => {
+  function applyProductSearch(query) {
     state.filter = "all";
-    state.searchQuery = e.target.value;
-    $("#activeFilterLabel").textContent = state.searchQuery ? `검색: ${state.searchQuery}` : "전체 상품";
+    state.searchQuery = query;
+    syncSearchInputs();
+    $$(".cat-item[data-filter]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.filter === "all");
+    });
+    $("#activeFilterLabel").textContent = query.trim() ? `검색: ${query.trim()}` : "전체 상품";
     renderProducts();
+  }
+
+  const gridSearchInput = $("#gridSearchInput");
+  if (gridSearchInput) {
+    gridSearchInput.addEventListener("input", (e) => {
+      applyProductSearch(e.target.value);
+    });
+  }
+
+  const gridSearchClearBtn = $("#gridSearchClearBtn");
+  if (gridSearchClearBtn) {
+    gridSearchClearBtn.addEventListener("click", () => {
+      applyProductSearch("");
+      if (gridSearchInput) gridSearchInput.focus();
+    });
+  }
+
+  $("#searchInput").addEventListener("input", (e) => {
+    applyProductSearch(e.target.value);
   });
 
   $$(".search-tag").forEach((tag) => {
     tag.addEventListener("click", () => {
-      const q = tag.dataset.query;
-      $("#searchInput").value = q;
-      state.filter = "all";
-      state.searchQuery = q;
-      $("#activeFilterLabel").textContent = `검색: ${q}`;
-      renderProducts();
+      applyProductSearch(tag.dataset.query || "");
       $("#searchModal").hidden = true;
       $("#new-best").scrollIntoView({ behavior: "smooth" });
     });

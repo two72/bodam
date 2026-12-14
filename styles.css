@@ -871,12 +871,84 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .section-head__left {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.section-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.grid-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 240px;
+}
+
+.grid-search__icon {
+  position: absolute;
+  left: 13px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.grid-search__input {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 0 30px 0 34px;
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grid-search__input::placeholder {
+  color: var(--text-muted);
+}
+
+.grid-search__input:focus {
+  background: var(--white);
+  border-color: var(--brown-soft);
+  box-shadow: 0 0 0 3px rgba(164, 126, 101, 0.12);
+}
+
+.grid-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.grid-search__clear {
+  position: absolute;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  color: var(--brown-dark);
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-search__clear[hidden] {
+  display: none;
 }
 
 .section-title {
@@ -1031,6 +1103,35 @@ a {
 
 .product-card__media.is-brown {
   background: var(--surface-warm);
+}
+
+.product-card__media--scene {
+  background-color: var(--surface);
+  background-size: cover;
+  background-position: center bottom;
+  align-items: flex-end;
+  padding: 20px 18px 14%;
+}
+
+.product-card__media--scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 252, 245, 0.08) 0%, rgba(56, 37, 28, 0.06) 100%);
+  pointer-events: none;
+}
+
+.product-card__media--scene img {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  height: 82%;
+  object-position: center bottom;
+  filter: drop-shadow(0 12px 16px rgba(34, 22, 14, 0.28));
+}
+
+.product-card__media--scene .product-pill {
+  z-index: 2;
 }
 
 .product-card__media img {
