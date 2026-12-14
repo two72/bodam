@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2A6"/>
+      <stop offset="55%" stop-color="#F6C945"/>
+      <stop offset="100%" stop-color="#DDA214"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFE7DA"/>
+    </linearGradient>
+    <linearGradient id="walnutStand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5C3D28"/>
+      <stop offset="50%" stop-color="#8A5E3E"/>
+      <stop offset="100%" stop-color="#543622"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="344" rx="108" ry="16" fill="url(#shadow)"/>
+
+  <!-- Walnut stand base + brass post -->
+  <rect x="118" y="320" width="164" height="20" rx="10" fill="url(#walnutStand)"/>
+  <rect x="193" y="268" width="14" height="54" rx="4" fill="#D7A134"/>
+
+  <!-- Warm glowing crescent moon -->
+  <path d="M236 74 C174 80 132 132 140 194 C148 256 206 296 266 286 C214 274 184 226 192 174 C198 128 228 96 268 84 C258 78 247 73 236 74 Z" fill="url(#moonGrad)"/>
+  <!-- Tiny glowing yellow star -->
+  <path d="M276 138 L282 152 L297 154 L285 163 L289 178 L276 170 L263 178 L267 163 L255 154 L270 152 Z" fill="#F9D55C"/>
+
+  <!-- Fluffy white cloud in foreground -->
+  <path d="M114 282 C88 282 70 264 70 242 C70 222 86 206 106 204 C114 176 140 158 170 158 C202 158 228 178 234 206 C256 208 274 224 274 246 C274 268 256 282 232 282 Z" fill="url(#cloudGrad)"/>
+  <!-- Sleepy cute eyes on cloud -->
+  <path d="M138 236 Q146 244 154 236" fill="none" stroke="#5C4033" stroke-width="3" stroke-linecap="round"/>
+  <path d="M186 236 Q194 244 202 236" fill="none" stroke="#5C4033" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="128" cy="246" r="7" fill="#F8D466" opacity="0.6"/>
+  <circle cx="212" cy="246" r="7" fill="#F8D466" opacity="0.6"/>
+</svg>

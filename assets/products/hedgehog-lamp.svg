@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hedgeBack" cx="55%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#9A7254"/>
+      <stop offset="65%" stop-color="#704D36"/>
+      <stop offset="100%" stop-color="#4B3120"/>
+    </radialGradient>
+    <radialGradient id="hedgeFace" cx="40%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FAF0DF"/>
+      <stop offset="100%" stop-color="#EAD8BE"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="200" cy="330" rx="124" ry="18" fill="url(#shadow)"/>
+
+  <!-- Little yellow feet -->
+  <ellipse cx="148" cy="316" rx="15" ry="9" fill="#EBA616"/>
+  <ellipse cx="242" cy="316" rx="15" ry="9" fill="#EBA616"/>
+
+  <!-- Fluffy scalloped brown back -->
+  <path d="M98 242 C84 184 114 126 168 110 C222 94 282 114 310 166 C334 210 326 268 294 294 C266 316 144 318 106 286 Z" fill="url(#hedgeBack)"/>
+  <!-- Little round brown ears -->
+  <circle cx="152" cy="142" r="18" fill="#7D583F"/>
+  <circle cx="152" cy="142" r="10" fill="#F2E2CE"/>
+
+  <!-- Cream felt face & warm glowing chest -->
+  <path d="M74 246 C74 202 108 164 152 162 C188 160 214 190 214 238 C214 286 176 312 134 312 C94 312 74 282 74 246 Z" fill="url(#hedgeFace)"/>
+
+  <!-- Glowing eye lens + yellow nose -->
+  <circle cx="130" cy="218" r="18" fill="#FFFFFF"/>
+  <circle cx="130" cy="218" r="11" fill="#FFF6C9"/>
+  <circle cx="80" cy="242" r="12" fill="#F2B705"/>
+
+  <!-- Subtle scallop texture lines on brown back -->
+  <path d="M214 156 Q230 168 246 156 M246 188 Q262 200 278 188 M218 220 Q234 232 250 220" fill="none" stroke="#B78E70" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+</svg>

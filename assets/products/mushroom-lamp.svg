@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mushroomCap" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#A6744E"/>
+      <stop offset="55%" stop-color="#754A2D"/>
+      <stop offset="100%" stop-color="#4A2D1B"/>
+    </linearGradient>
+    <radialGradient id="stemGlow" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FFF7DC"/>
+      <stop offset="100%" stop-color="#F7DF94"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D7A134"/>
+      <stop offset="50%" stop-color="#FCE08B"/>
+      <stop offset="100%" stop-color="#B07D1E"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="344" rx="92" ry="17" fill="url(#shadow)"/>
+
+  <!-- Glowing cream-white mushroom stem -->
+  <path d="M148 188 L252 188 C258 258 272 308 258 326 C244 338 156 338 142 326 C128 308 142 258 148 188 Z" fill="url(#stemGlow)"/>
+
+  <!-- Cute yellow-cheek smile on stem -->
+  <circle cx="176" cy="252" r="5" fill="#5C4033"/>
+  <circle cx="224" cy="252" r="5" fill="#5C4033"/>
+  <path d="M193 257 Q200 264 207 257" fill="none" stroke="#5C4033" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="164" cy="262" r="8" fill="#F6C945" opacity="0.65"/>
+  <circle cx="236" cy="262" r="8" fill="#F6C945" opacity="0.65"/>
+
+  <!-- Brass neck collar -->
+  <rect x="142" y="186" width="116" height="10" rx="5" fill="url(#brass)"/>
+
+  <!-- Walnut wood curved mushroom dome cap -->
+  <path d="M68 186 C68 106 126 70 200 70 C274 70 332 106 332 186 C332 198 310 202 200 202 C90 202 68 198 68 186 Z" fill="url(#mushroomCap)"/>
+  <!-- Wood grain + cute cream dots -->
+  <path d="M108 134 Q200 112 292 134" fill="none" stroke="#53331F" stroke-width="2.2" opacity="0.4"/>
+  <path d="M92 162 Q200 144 308 162" fill="none" stroke="#53331F" stroke-width="2.2" opacity="0.35"/>
+  <circle cx="144" cy="118" r="11" fill="#FFF8E2" opacity="0.85"/>
+  <circle cx="238" cy="108" r="14" fill="#FFF8E2" opacity="0.85"/>
+  <circle cx="272" cy="148" r="9" fill="#FFF8E2" opacity="0.8"/>
+  <circle cx="122" cy="158" r="7" fill="#FFF8E2" opacity="0.75"/>
+</svg>

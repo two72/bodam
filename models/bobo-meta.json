@@ -1,0 +1,11 @@
+﻿{
+  "sourceVertices": 250000,
+  "optimizedVertices": 36803,
+  "optimizedTriangles": 68708,
+  "glbSizeBytes": 1889424,
+  "yawAlignDeg": -3.04,
+  "bounds": { "min": [-0.08489,0.00000,-0.07986], "max": [0.08340,0.21999,0.07992] },
+  "leftEye": [-0.02709, 0.09742, 0.05413],
+  "rightEye": [0.02234, 0.09662, 0.05680],
+  "eyeVertCount": 29397
+}

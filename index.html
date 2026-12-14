@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BODAM — 보담 스튜디오 | 보보 랜턴 블루투스 무선 스피커</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <!-- 1. Top Announcement Bar -->
+  <div class="top-banner" id="topBanner" role="region" aria-label="프로모션 안내">
+    <button type="button" class="top-banner__btn" id="topBannerText">
+      카카오톡 채널 추가 시 즉시 사용 가능한 <strong>3,000원 웰컴 쿠폰</strong> 증정
+    </button>
+  </div>
+
+  <!-- 2. Sticky Minimalist Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-left" aria-label="주 메뉴">
+        <a href="#new-best" class="nav-link">SHOP</a>
+        <button type="button" class="nav-link nav-link--btn" data-open-3d-studio>3D STUDIO</button>
+        <button type="button" class="nav-link nav-link--btn" data-open-ar-exp>AR EXPERIENCE</button>
+        <a href="#special-gift" class="nav-link">기프트 세트</a>
+      </nav>
+
+      <a href="#" class="brand-logo" aria-label="BODAM 홈으로">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 7L8.5 9.5C9.6 9.1 10.8 8.9 12 8.9C13.2 8.9 14.4 9.1 15.5 9.5L19 7V13.5C19 17.6 15.9 21 12 21C8.1 21 5 17.6 5 13.5V7Z" fill="#5C4033"/>
+            <circle cx="9.6" cy="13.2" r="2.1" fill="#FFFFFF"/>
+            <circle cx="14.4" cy="13.2" r="2.1" fill="#FFFFFF"/>
+            <path d="M12 14.5L13.3 16.5H10.7L12 14.5Z" fill="#F2B705"/>
+          </svg>
+        </span>
+        <span class="brand-logo__text">BODAM</span>
+      </a>
+
+      <div class="nav-right">
+        <button type="button" class="utility-link" id="loginBtn">로그인</button>
+        <div class="signup-wrap">
+          <button type="button" class="utility-link" id="signupBtn">회원가입</button>
+          <span class="signup-pill">+3,000원</span>
+        </div>
+        <button type="button" class="utility-link cart-trigger" id="cartOpenBtn" aria-label="장바구니 열기">
+          장바구니 <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="searchOpenBtn" aria-label="검색">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="M20 20L16.4 16.4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#new-best" class="mobile-nav__link">SHOP</a>
+      <button type="button" class="mobile-nav__link mobile-nav__btn" data-open-3d-studio>3D STUDIO (3D 모델 체험)</button>
+      <button type="button" class="mobile-nav__link mobile-nav__btn" data-open-ar-exp>AR EXPERIENCE (카메라 공간 배치)</button>
+      <a href="#special-gift" class="mobile-nav__link">기프트 세트</a>
+      <a href="#editorial-lines" class="mobile-nav__link">컬렉션</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Hero New Products Showcase Carousel -->
+    <section class="hero-section" id="new-products" aria-label="신제품 소개">
+      <div class="hero-carousel-wrap">
+        <div class="hero-section__head">
+          <h1 class="hero-section__title">신제품 소개</h1>
+        </div>
+
+        <div class="hero-stage-shell" id="heroStageShell" tabindex="0" aria-roledescription="carousel" aria-label="신제품 슬라이드">
+          <button type="button" class="hero-nav-btn hero-nav-btn--prev" id="heroPrevBtn" aria-label="이전 신제품">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18L9 12L15 6" />
+            </svg>
+          </button>
+
+          <div class="hero-stage" id="heroTrack" aria-live="polite">
+            <!-- Rendered and animated by script.js -->
+          </div>
+
+          <button type="button" class="hero-nav-btn hero-nav-btn--next" id="heroNextBtn" aria-label="다음 신제품">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18L15 12L9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="신제품 슬라이드 선택">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Category Quick-Link Icon Strip (Distinct product icons!) -->
+    <section class="category-strip" aria-label="카테고리 바로가기">
+      <div class="container">
+        <div class="category-row">
+          <button type="button" class="cat-item is-active" data-filter="all">
+            <span class="cat-circle cat-circle--yellow">
+              <img src="./assets/owl-semi-side.png" alt="전체보기" />
+            </span>
+            <span class="cat-label">전체보기</span>
+          </button>
+          <button type="button" class="cat-item" data-filter="owl">
+            <span class="cat-circle">
+              <img src="./assets/owl-front.png" alt="보보 랜턴 블루투스 무선 스피커" />
+            </span>
+            <span class="cat-label">보보 랜턴(AR)</span>
+          </button>
+          <button type="button" class="cat-item" data-filter="tech">
+            <span class="cat-circle">
+              <img src="./assets/products/koala-speaker.png" alt="스피커·충전독" />
+            </span>
+            <span class="cat-label">스피커·충전독</span>
+          </button>
+          <button type="button" class="cat-item" data-filter="fragrance">
+            <span class="cat-circle">
+              <img src="./assets/products/acorn-diffuser.png" alt="디퓨저·향기" />
+            </span>
+            <span class="cat-label">디퓨저·향기</span>
+          </button>
+          <button type="button" class="cat-item" data-filter="desk">
+            <span class="cat-circle">
+              <img src="./assets/products/chick-clock.png?v=3" alt="시계·수납" />
+            </span>
+            <span class="cat-label">시계·수납·서재</span>
+          </button>
+          <button type="button" class="cat-item" data-filter="living">
+            <span class="cat-circle">
+              <img src="./assets/products/mooncloud-mug.png?v=2" alt="티웨어·리빙" />
+            </span>
+            <span class="cat-label">티웨어·리빙</span>
+          </button>
+          <button type="button" class="cat-item" data-open-3d-studio>
+            <span class="cat-circle cat-circle--icon">
+              <img src="./assets/owl-side.png" alt="눈빛 각도 체험" />
+            </span>
+            <span class="cat-label">눈빛 각도</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Special Gift Split Banners -->
+    <section class="special-gift" id="special-gift">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">스페셜 기프트</h2>
+        </div>
+        <div class="gift-grid">
+          <div class="gift-banner gift-banner--brown" data-product-open="hodu-owl-original">
+            <div class="gift-banner__copy">
+              <span class="gift-badge">SIGNATURE · AR READY</span>
+              <h3>코튼 더스트백 본품 증정</h3>
+              <p>시그니처 모델 · 보보 랜턴 블루투스 무선 스피커 구매 시</p>
+            </div>
+            <div class="gift-banner__visual">
+              <img src="./assets/owl-semi-side.png" alt="보보 랜턴 블루투스 무선 스피커" />
+            </div>
+          </div>
+
+          <div class="gift-banner gift-banner--yellow" data-product-open="acorn-aroma-diffuser">
+            <div class="gift-banner__copy">
+              <span class="gift-badge gift-badge--dark">HOME &amp; DESK OBJECTS</span>
+              <h3>스피커 · 디퓨저 · 리빙 오브제</h3>
+              <p>#블루투스스피커 #아로마디퓨저 #집들이선물</p>
+            </div>
+            <div class="gift-banner__visual">
+              <img src="./assets/products/acorn-diffuser.png" alt="도토리 월넛 스톤 디퓨저" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Product Grid (NEW & BEST) -->
+    <section class="new-best" id="new-best">
+      <div class="container">
+        <div class="section-head section-head--between">
+          <div class="section-head__left">
+            <h2 class="section-title">NEW &amp; BEST</h2>
+            <span class="filter-chip" id="activeFilterLabel">전체 상품</span>
+          </div>
+          <button type="button" class="view-all-btn" id="viewAllBtn">전체보기</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Full-Bleed 50/50 Editorial Split Showcase -->
+    <section class="editorial-lines" id="editorial-lines">
+      <article class="editorial-pane editorial-pane--brown">
+        <img src="./assets/owl-detail-handle.png" alt="월넛 우드 손잡이와 브라스 리벳 디테일" class="editorial-pane__bg" />
+        <div class="editorial-pane__scrim"></div>
+        <div class="editorial-pane__content">
+          <span class="editorial-eyebrow">SIGNATURE OBJECT</span>
+          <h2>보보 랜턴 블루투스 무선 스피커</h2>
+          <p>월넛 핸들과 ±35° 구형 눈빛 각도 조절까지</p>
+          <button type="button" class="ghost-btn" data-open-3d-studio>눈빛 각도 체험하기</button>
+        </div>
+      </article>
+
+      <article class="editorial-pane editorial-pane--yellow">
+        <img src="./assets/owl-detail-face.png" alt="보보 랜턴 블루투스 무선 스피커 얼굴과 홈 오브제 컬렉션" class="editorial-pane__bg" />
+        <div class="editorial-pane__scrim editorial-pane__scrim--warm"></div>
+        <div class="editorial-pane__content">
+          <span class="editorial-eyebrow">BODAM HOME &amp; DESK</span>
+          <h2>일상을 채우는 리빙 오브제</h2>
+          <p>코알라 스피커·도토리 디퓨저·탁상시계·머그까지 다채로운 구성</p>
+          <a href="#new-best" class="ghost-btn" data-filter-link="all">전체 오브제 보기</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Brand Story Mini Band -->
+    <section class="brand-story" id="brand-story">
+      <div class="container brand-story__inner">
+        <div class="brand-story__badge">BODAM PHILOSOPHY</div>
+        <h2>단 하나의 시그니처 랜턴 스피커와 다채로운 리빙 오브제</h2>
+        <p>
+          보담은 시그니처 제품인 <strong>보보 랜턴 블루투스 무선 스피커</strong>를 중심으로,<br />
+          스피커·아로마 디퓨저·탁상시계·수납함·북엔드·머그컵·무선 충전 트레이까지 따뜻한 홈 오브제를 만듭니다.
+        </p>
+        <div class="brand-specs">
+          <div class="spec-box"><strong>&plusmn;35&deg;</strong><span>눈빛 각도 틸트 조절</span></div>
+          <div class="spec-box"><strong>12시간</strong><span>1회 완충 시 무선 사용</span></div>
+          <div class="spec-box"><strong>3단계</strong><span>터치 밝기 조절 (2700K)</span></div>
+          <div class="spec-box"><strong>USB-C</strong><span>간편 고속 충전 지원</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Clean Minimalist Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="footer-brand">
+        <div class="footer-logo">BODAM</div>
+        <p class="footer-company">주식회사 보담스튜디오 (임시 브랜드 시안)</p>
+        <p class="footer-meta">
+          대표자 : 보담 스튜디오 &nbsp;|&nbsp; 서울특별시 성동구 연무장길 88, 3층<br />
+          사업자등록번호 : 000-00-00000 &nbsp;|&nbsp; 통신판매업신고 : 제2026-서울성동-0000호<br />
+          이메일 : hello@bodamstudio.kr
+        </p>
+        <p class="footer-copy">&copy; 2026 BODAM STUDIO all rights reserved.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <a href="#brand-story">이용약관</a>
+          <a href="#brand-story">제품 사용 안내</a>
+          <a href="#brand-story"><strong>개인정보처리방침</strong></a>
+        </div>
+        <div class="footer-col">
+          <a href="#special-gift">기프트/단체 주문</a>
+          <a href="#new-best">1:1 게시판 문의</a>
+          <a href="#editorial-lines">입점 및 협업 제안</a>
+        </div>
+        <div class="footer-cs">
+          <div class="footer-cs__tel">1588-0808</div>
+          <p>운영시간 10:00 - 17:00<br />점심시간 12:30 - 13:30 (주말·공휴일 휴무)</p>
+          <div class="footer-sns">
+            <a href="#topBanner" aria-label="인스타그램">IG</a>
+            <a href="#topBanner" aria-label="유튜브">YT</a>
+            <a href="#topBanner" aria-label="카카오톡">KK</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Right Utility Dock -->
+  <div class="floating-dock" aria-label="빠른 도구">
+    <button type="button" class="dock-btn dock-btn--top" id="scrollTopBtn" aria-label="맨 위로">
+      &uarr;
+    </button>
+    <button type="button" class="dock-btn dock-btn--brown" id="quickLightBtn">
+      <span>💡</span>
+      <small>눈빛 ON</small>
+    </button>
+    <button type="button" class="dock-btn dock-btn--yellow" id="quickChatBtn">
+      <span>💬</span>
+      <small>문의하기</small>
+    </button>
+  </div>
+
+  <!-- Quick-View Product Modal -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <div class="modal-stage">
+            <img src="./assets/owl-front.png" alt="" id="modalMainImg" />
+          </div>
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+        <div class="modal-info">
+          <span class="modal-badge" id="modalBadge">NEW</span>
+          <h3 class="modal-title" id="modalTitle">상품명</h3>
+          <p class="modal-subtitle" id="modalDesc">설명</p>
+          <div class="modal-price-row">
+            <span class="modal-discount" id="modalDiscount">15%</span>
+            <strong class="modal-price" id="modalPrice">74,800원</strong>
+            <span class="modal-orig" id="modalOrig">88,000원</span>
+          </div>
+          <ul class="modal-highlights" id="modalHighlights"></ul>
+          <div class="modal-actions">
+            <button type="button" class="btn-primary btn-icon-cart" id="modalAddCartBtn" aria-label="장바구니 담기" title="장바구니 담기">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 7h12l1 13H5L6 7z"/>
+                <path d="M9 7a3 3 0 0 1 6 0"/>
+              </svg>
+            </button>
+            <button type="button" class="btn-experience btn-experience--3d" id="modal3dStudioBtn" hidden>3D 보기</button>
+            <button type="button" class="btn-experience btn-experience--ar" id="modalArExpBtn" hidden>AR 보기</button>
+            <a href="./detail.html" class="btn-secondary" id="modalDetailBtn" hidden>상세페이지 바로가기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="장바구니" hidden>
+    <div class="cart-drawer__head">
+      <h3>장바구니</h3>
+      <button type="button" class="modal-close" id="cartCloseBtn" aria-label="닫기">&times;</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems"></div>
+    <div class="cart-drawer__foot">
+      <div class="cart-total-row">
+        <span>총 결제 예정 금액</span>
+        <strong id="cartTotalPrice">0원</strong>
+      </div>
+      <button type="button" class="btn-primary btn-primary--full" id="checkoutBtn">주문하기 (데모)</button>
+    </div>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="search-box" role="dialog" aria-modal="true" aria-label="상품 검색">
+      <div class="search-box__row">
+        <input type="text" id="searchInput" placeholder="예: 보보 랜턴, 스피커, 디퓨저, 탁상시계, 머그..." />
+        <button type="button" class="modal-close" id="searchCloseBtn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="search-tags">
+        <button type="button" class="search-tag" data-query="보보">#보보랜턴스피커</button>
+        <button type="button" class="search-tag" data-query="스피커">#코알라스피커</button>
+        <button type="button" class="search-tag" data-query="디퓨저">#도토리디퓨저</button>
+        <button type="button" class="search-tag" data-query="시계">#병아리시계</button>
+        <button type="button" class="search-tag" data-query="머그">#구름머그</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bobo Lantern 3D View Modal (Eye-Light & Angle Simulator) -->
+  <div class="bobo-exp-backdrop" id="bobo3dModal" hidden>
+    <div class="bobo-exp-shell bobo-exp-shell--studio" role="dialog" aria-modal="true" aria-labelledby="bobo3dTitle">
+      <header class="bobo-exp-head">
+        <div class="bobo-exp-head__title">
+          <span class="bobo-exp-eyebrow">SPHERICAL EYE &amp; EYELID MECHANISM</span>
+          <h2 id="bobo3dTitle">보보 랜턴 3D 보기</h2>
+        </div>
+        <div class="bobo-exp-head__actions">
+          <button type="button" class="bobo-exp-switch-btn" id="studioToArBtn">AR 보기</button>
+          <button type="button" class="bobo-exp-close" id="bobo3dCloseBtn" aria-label="3D 보기 닫기">&times;</button>
+        </div>
+      </header>
+
+      <div class="bobo-sim-modal-body">
+        <div class="experience-card" data-sim-root="modal">
+          <div class="experience-visual" data-sim-stage data-level="2" data-view="side">
+            <div class="room-wash" data-sim-wash></div>
+
+            <div class="eye-mech-hud" aria-label="구형 눈꺼풀 구조 단면">
+              <div class="eye-mech-hud__title">SPHERE &amp; EYELID</div>
+              <svg viewBox="0 0 110 86" class="eye-mech-hud__svg" data-sim-hud-svg aria-hidden="true"></svg>
+              <div class="eye-mech-hud__caption" data-sim-hud-caption>눈꺼풀 틸트 +15°</div>
+            </div>
+
+            <div class="owl-stage-box">
+              <img src="./assets/owl-side.png" alt="보보 랜턴 블루투스 무선 스피커 시뮬레이터" data-sim-img />
+              <div class="owl-light-layer" data-sim-layer aria-hidden="true"></div>
+            </div>
+
+            <div class="experience-view-pills">
+              <button type="button" class="view-pill is-active" data-view="side">측면 (각도 확인)</button>
+              <button type="button" class="view-pill" data-view="semi">반측면</button>
+              <button type="button" class="view-pill" data-view="front">정면</button>
+              <button type="button" class="view-pill" data-view="back">후면</button>
+            </div>
+          </div>
+
+          <div class="experience-info">
+            <span class="eyebrow">SPHERICAL EYE &amp; EYELID MECHANISM</span>
+            <h2 class="experience-title">구형 눈과 눈꺼풀로<br />빛의 각도를 조절하세요</h2>
+            <p class="experience-desc">
+              보보 랜턴 블루투스 무선 스피커는 소켓 안쪽의 <strong>입체 구형 프로스트 렌즈</strong>와 그 위를 감싸는 <strong>가동형 눈꺼풀(셔터 후드)</strong>이 함께 회전하며 빛 방향을 제어합니다.
+              위·정면·아래로 각도를 조절하면 눈꺼풀이 시야를 가려 눈부심을 막고 원하는 곳만 정확히 비춰줍니다.
+            </p>
+
+            <div class="dimming-panel">
+              <div class="panel-head-row">
+                <span class="dimming-panel__label">눈빛 조사 각도 조절</span>
+                <strong class="angle-readout" data-sim-angle-readout>아래쪽 +15° (무드·수면)</strong>
+              </div>
+              <input type="range" data-sim-angle-slider class="angle-slider" min="-35" max="35" step="1" value="15" aria-label="눈빛 조명 각도" />
+              <div class="angle-presets">
+                <button type="button" class="preset-btn" data-angle="-28">위쪽 -28° (간접등)</button>
+                <button type="button" class="preset-btn" data-angle="0">정면 0° (직진)</button>
+                <button type="button" class="preset-btn is-active" data-angle="15">아래쪽 +15° (수면)</button>
+                <button type="button" class="preset-btn" data-angle="32">바닥 +32° (독서)</button>
+              </div>
+            </div>
+
+            <div class="dimming-panel">
+              <div class="dimming-panel__label">터치 밝기 단계</div>
+              <div class="dimming-buttons" role="group" aria-label="조명 밝기 단계">
+                <button type="button" class="dim-btn" data-level="0">OFF</button>
+                <button type="button" class="dim-btn" data-level="1">1단 · 수면</button>
+                <button type="button" class="dim-btn is-active" data-level="2">2단 · 무드</button>
+                <button type="button" class="dim-btn" data-level="3">3단 · 독서</button>
+              </div>
+            </div>
+
+            <div class="palette-notes">
+              <div class="palette-item">
+                <span class="swatch swatch--brown"></span>
+                <div>
+                  <strong>Warm Brown</strong>
+                  <p>천연 월넛 핸들 &amp; 코코아 브라운 펠트 바디</p>
+                </div>
+              </div>
+              <div class="palette-item">
+                <span class="swatch swatch--yellow"></span>
+                <div>
+                  <strong>Cozy Yellow</strong>
+                  <p>두 눈에서 뻗어나오는 2700K 옐로우 광원 &amp; 부리·발 포인트</p>
+                </div>
+              </div>
+              <div class="palette-item">
+                <span class="swatch swatch--white"></span>
+                <div>
+                  <strong>Pure White</strong>
+                  <p>눈부심을 걸러주는 프로스트 화이트 아이 렌즈 &amp; 크림 배</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bobo Lantern AR EXPERIENCE Modal -->
+  <div class="bobo-exp-backdrop" id="boboArModal" hidden>
+    <div class="bobo-exp-shell bobo-exp-shell--ar" role="dialog" aria-modal="true" aria-labelledby="boboArTitle">
+      <header class="bobo-exp-head">
+        <div class="bobo-exp-head__title">
+          <span class="bobo-exp-eyebrow">AR EXPERIENCE · REAL SPACE</span>
+          <h2 id="boboArTitle">보보 랜턴 AR 실제 공간 배치</h2>
+        </div>
+        <div class="bobo-exp-head__actions">
+          <button type="button" class="bobo-exp-switch-btn" id="arToStudioBtn">3D STUDIO</button>
+          <button type="button" class="bobo-exp-close" id="boboArCloseBtn" aria-label="AR 체험 닫기">&times;</button>
+        </div>
+      </header>
+
+      <div class="bobo-ar-tabs" role="tablist" aria-label="AR 체험 방식 선택">
+        <button type="button" class="bobo-ar-tab is-active" id="arTabNative" data-ar-mode="native" role="tab" aria-selected="true">
+          스마트폰 네이티브 AR (WebXR · Android · iOS)
+        </button>
+        <button type="button" class="bobo-ar-tab" id="arTabCamera" data-ar-mode="camera" role="tab" aria-selected="false">
+          웹 카메라 실시간 공간 배치
+        </button>
+      </div>
+
+      <!-- Mode 1: Google Model Viewer (WebXR + Android Scene Viewer + iOS AR Quick Look) -->
+      <div class="bobo-ar-pane" id="boboArNativePane">
+        <div class="bobo-ar-stage-wrap">
+          <model-viewer
+            id="boboModelViewer"
+            class="bobo-model-viewer"
+            src="./assets/models/bobo-lantern.glb?v=2"
+            alt="보보 랜턴 블루투스 무선 스피커 3D 모델"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            ar-scale="auto"
+            ar-placement="floor"
+            camera-controls
+            touch-action="pan-y"
+            shadow-intensity="1.05"
+            shadow-softness="0.85"
+            exposure="1.05"
+            environment-image="neutral"
+            interaction-prompt="auto"
+            camera-orbit="0deg 78deg 105%"
+          >
+            <button slot="ar-button" class="bobo-mv-ar-btn" id="boboMvArBtn">
+              📷 실제 공간에 AR로 배치하기
+            </button>
+          </model-viewer>
+
+          <div class="bobo-ar-env-banner" id="boboArEnvBanner">
+            <strong id="boboArEnvTitle">기기 AR 지원 상태 확인 중...</strong>
+            <p id="boboArEnvDesc"></p>
+          </div>
+        </div>
+
+        <div class="bobo-ar-guide-row">
+          <div class="bobo-ar-step"><span>01</span><strong>AR 버튼 탭</strong><p>Android는 Scene Viewer / WebXR, iPhone은 AR Quick Look이 자동 실행됩니다.</p></div>
+          <div class="bobo-ar-step"><span>02</span><strong>바닥·책상 인식</strong><p>카메라를 천천히 움직여 배치할 바닥이나 책상 평면을 인식합니다.</p></div>
+          <div class="bobo-ar-step"><span>03</span><strong>터치 배치 &amp; 조작</strong><p>화면 터치로 배치한 뒤 드래그(이동), 두 손가락(회전·크기)으로 조절하세요.</p></div>
+        </div>
+
+        <div class="bobo-ar-footer-actions">
+          <button type="button" class="bobo-cta-btn" id="arTriggerNativeBtn">📷 네이티브 AR 실행하기</button>
+          <button type="button" class="bobo-outline-btn" id="arSwitchCameraBtn">웹 카메라 실시간 배치 열기</button>
+          <button type="button" class="bobo-outline-btn" id="arFallbackStudioBtn">3D STUDIO로 보기</button>
+        </div>
+      </div>
+
+      <!-- Mode 2: Web Camera Live Placement (getUserMedia + Three.js Overlay) -->
+      <div class="bobo-ar-pane" id="boboArCameraPane" hidden>
+        <div class="bobo-cam-ar-stage" id="boboCamArStage">
+          <video id="boboCamVideo" class="bobo-cam-video" playsinline autoplay muted></video>
+          <div id="boboCamWebglWrap" class="bobo-cam-webgl"></div>
+
+          <!-- Surface Recognition Reticle before placement -->
+          <div class="bobo-cam-reticle" id="boboCamReticle" hidden>
+            <div class="bobo-cam-reticle__ring"></div>
+            <span>바닥이나 책상을 비춘 뒤 화면을 터치해 배치하세요</span>
+          </div>
+
+          <!-- Status HUD -->
+          <div class="bobo-cam-hud" id="boboCamHud">
+            <span id="boboCamStatusText">카메라 접근 권한을 요청합니다...</span>
+          </div>
+
+          <!-- Camera Permission / Unsupported Fallback Screen -->
+          <div class="bobo-cam-fallback" id="boboCamFallback" hidden>
+            <div class="bobo-cam-fallback__card">
+              <span class="bobo-ctrl-tag">CAMERA ACCESS</span>
+              <h3 id="boboCamFallbackTitle">카메라를 사용할 수 없습니다</h3>
+              <p id="boboCamFallbackDesc">카메라 권한이 거부되었거나 현재 기기/브라우저(비-HTTPS 환경 등)에서 카메라 접근을 지원하지 않습니다.</p>
+              <div class="bobo-cam-fallback__actions">
+                <button type="button" class="bobo-cta-btn" id="boboCamRetryBtn">카메라 권한 다시 요청</button>
+                <button type="button" class="bobo-outline-btn" id="boboCamToStudioBtn">3D STUDIO에서 체험하기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Camera AR Controls -->
+        <div class="bobo-cam-controls" id="boboCamControls">
+          <div class="bobo-cam-ctrl-group">
+            <label for="arCamRotSlider">제품 회전 <strong id="arCamRotVal">0°</strong></label>
+            <input type="range" id="arCamRotSlider" class="bobo-range" min="-180" max="180" step="1" value="0" />
+          </div>
+          <div class="bobo-cam-ctrl-group">
+            <label for="arCamScaleSlider">제품 크기 <strong id="arCamScaleVal">100%</strong></label>
+            <input type="range" id="arCamScaleSlider" class="bobo-range" min="50" max="160" step="1" value="100" />
+          </div>
+          <div class="bobo-cam-btn-row">
+            <button type="button" class="bobo-pill-btn is-active" id="arCamBodyLightBtn">💡 몸통 무드등</button>
+            <button type="button" class="bobo-pill-btn is-active" id="arCamEyeLightBtn">🔦 눈 손전등</button>
+            <button type="button" class="bobo-pill-btn" id="arCamRemoveBtn">제품 제거</button>
+            <button type="button" class="bobo-pill-btn" id="arCamResetBtn">위치 초기화</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+  <script type="module" src="./bobo-3d-ar.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="trShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#38251C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bowlGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F6F1E8"/>
+      <stop offset="100%" stop-color="#DDD2C2"/>
+    </linearGradient>
+    <linearGradient id="bowlInside" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CFC3B2"/>
+      <stop offset="100%" stop-color="#EFE8DC"/>
+    </linearGradient>
+    <linearGradient id="brassRing" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B07D1E"/>
+      <stop offset="45%" stop-color="#FCE08B"/>
+      <stop offset="100%" stop-color="#9A6B16"/>
+    </linearGradient>
+    <linearGradient id="walnutCap" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#9D6C47"/>
+      <stop offset="55%" stop-color="#6E462B"/>
+      <stop offset="100%" stop-color="#452A18"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="346" rx="108" ry="18" fill="url(#trShadow)"/>
+
+  <!-- Ceramic Storage Bowl Base -->
+  <path d="M112 204 L288 204 C288 282 258 334 200 334 C142 334 112 282 112 204 Z" fill="url(#bowlGrad)"/>
+  <!-- Bowl inner rim & cavity -->
+  <ellipse cx="200" cy="204" rx="88" ry="24" fill="url(#brassRing)"/>
+  <ellipse cx="200" cy="204" rx="81" ry="20" fill="url(#bowlInside)"/>
+
+  <!-- Brass trinket/ring & key resting inside the organizer -->
+  <ellipse cx="222" cy="197" rx="15" ry="10" fill="none" stroke="#E4B23C" stroke-width="5"/>
+  <path d="M168 197 L195 204" stroke="#A67A28" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="163" cy="195" r="7" fill="none" stroke="#A67A28" stroke-width="3.5"/>
+
+  <!-- Cute minimal face on ceramic bowl -->
+  <circle cx="174" cy="264" r="5" fill="#4D3324"/>
+  <circle cx="226" cy="264" r="5" fill="#4D3324"/>
+  <path d="M192 270 Q200 278 208 270" fill="none" stroke="#4D3324" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="160" cy="274" r="9" fill="#F6C945" opacity="0.65"/>
+  <circle cx="240" cy="274" r="9" fill="#F6C945" opacity="0.65"/>
+
+  <!-- Walnut Wood Mushroom Lid slightly tilted open to show organizer storage -->
+  <g transform="translate(-8, -16) rotate(-14 200 175)">
+    <!-- Underside rim of lid -->
+    <ellipse cx="200" cy="182" rx="116" ry="18" fill="#523320"/>
+    <!-- Dome cap -->
+    <path d="M80 180 C80 100 132 68 200 68 C268 68 320 100 320 180 C320 190 296 196 200 196 C104 196 80 190 80 180 Z" fill="url(#walnutCap)"/>
+    <!-- Wood grain -->
+    <path d="M112 132 Q200 112 288 132" fill="none" stroke="#4C2E1B" stroke-width="2.2" opacity="0.42"/>
+    <path d="M98 158 Q200 140 302 158" fill="none" stroke="#4C2E1B" stroke-width="2.2" opacity="0.35"/>
+    <!-- Cream wood-inlay spots -->
+    <ellipse cx="146" cy="116" rx="13" ry="10" transform="rotate(-12 146 116)" fill="#F7F1E3" opacity="0.9"/>
+    <ellipse cx="240" cy="108" rx="16" ry="12" transform="rotate(14 240 108)" fill="#F7F1E3" opacity="0.9"/>
+    <ellipse cx="276" cy="146" rx="10" ry="8" transform="rotate(20 276 146)" fill="#F7F1E3" opacity="0.85"/>
+    <ellipse cx="118" cy="152" rx="9" ry="7" transform="rotate(-18 118 152)" fill="#F7F1E3" opacity="0.82"/>
+  </g>
+</svg>

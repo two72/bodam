@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bkShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#38251C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="walnutBook" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8F5F3D"/>
+      <stop offset="55%" stop-color="#6B4329"/>
+      <stop offset="100%" stop-color="#452A19"/>
+    </linearGradient>
+    <linearGradient id="bookCream" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FAF6EE"/>
+      <stop offset="100%" stop-color="#E6DEC8"/>
+    </linearGradient>
+    <linearGradient id="bookYellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F6D56A"/>
+      <stop offset="100%" stop-color="#DDA92C"/>
+    </linearGradient>
+    <radialGradient id="hedgFace" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F4EDE2"/>
+      <stop offset="100%" stop-color="#DED2C1"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="205" cy="346" rx="145" ry="18" fill="url(#bkShadow)"/>
+
+  <!-- Two hardcover books supported on the left -->
+  <g transform="rotate(-4 115 330)">
+    <rect x="64" y="102" width="46" height="226" rx="5" fill="url(#bookYellow)" stroke="#C69422" stroke-width="1.5"/>
+    <rect x="72" y="132" width="30" height="4" rx="2" fill="#FFFFFF" opacity="0.55"/>
+    <rect x="72" y="142" width="22" height="3" rx="1.5" fill="#FFFFFF" opacity="0.4"/>
+    <rect x="112" y="84" width="52" height="244" rx="5" fill="url(#bookCream)" stroke="#D4C9B5" stroke-width="1.5"/>
+    <rect x="122" y="114" width="32" height="4" rx="2" fill="#8C6B53" opacity="0.45"/>
+    <rect x="122" y="124" width="20" height="3" rx="1.5" fill="#8C6B53" opacity="0.35"/>
+  </g>
+
+  <!-- Heavy Walnut L-shaped Bookend Base & Vertical Stopper -->
+  <rect x="158" y="314" width="166" height="20" rx="8" fill="url(#walnutBook)"/>
+  <rect x="158" y="132" width="20" height="196" rx="7" fill="url(#walnutBook)"/>
+  <!-- Brass pin accent on walnut panel -->
+  <circle cx="168" cy="158" r="5" fill="#E3B341"/>
+
+  <!-- Cute Cocoa-Felt Hedgehog resting firmly against the walnut bracket -->
+  <path d="M178 316 C176 232 204 176 266 176 C318 176 344 218 344 276 C344 302 326 316 300 316 Z" fill="#6F513D"/>
+  <!-- Scalloped felt quill texture -->
+  <g fill="#5C4030">
+    <circle cx="204" cy="212" r="14"/>
+    <circle cx="228" cy="196" r="15"/>
+    <circle cx="256" cy="190" r="15"/>
+    <circle cx="196" cy="242" r="15"/>
+    <circle cx="222" cy="228" r="15"/>
+    <circle cx="248" cy="216" r="15"/>
+    <circle cx="194" cy="274" r="15"/>
+    <circle cx="220" cy="260" r="15"/>
+    <circle cx="218" cy="292" r="15"/>
+  </g>
+
+  <!-- Cream Ceramic Face Profile -->
+  <path d="M242 220 C276 212 316 226 336 254 C346 270 338 310 302 316 L246 316 C228 292 228 244 242 220 Z" fill="url(#hedgFace)"/>
+  <!-- Cute rounded ear -->
+  <ellipse cx="254" cy="204" rx="14" ry="15" fill="#6F513D"/>
+  <ellipse cx="254" cy="205" rx="8" ry="9" fill="#F2EADF"/>
+  <!-- Dark espresso eye -->
+  <circle cx="288" cy="252" r="7.5" fill="#2E1D13"/>
+  <circle cx="285.5" cy="249.5" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+  <!-- Butter-yellow nose -->
+  <circle cx="338" cy="264" r="11" fill="#E8A420"/>
+  <!-- Cute yellow feet -->
+  <ellipse cx="254" cy="316" rx="11" ry="6.5" fill="#E8A420"/>
+  <ellipse cx="300" cy="316" rx="11" ry="6.5" fill="#E8A420"/>
+</svg>

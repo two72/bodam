@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="mgShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#38251C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coasterWood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5C3D28"/>
+      <stop offset="50%" stop-color="#8B5F40"/>
+      <stop offset="100%" stop-color="#4A2F1D"/>
+    </linearGradient>
+    <linearGradient id="brassEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B07D1E"/>
+      <stop offset="50%" stop-color="#FCE08B"/>
+      <stop offset="100%" stop-color="#9A6B16"/>
+    </linearGradient>
+    <radialGradient id="mugCeramic" cx="35%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F6F1E6"/>
+      <stop offset="100%" stop-color="#DDD2C0"/>
+    </radialGradient>
+    <linearGradient id="moonHandle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE685"/>
+      <stop offset="65%" stop-color="#F3C13A"/>
+      <stop offset="100%" stop-color="#CE9210"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="348" rx="126" ry="18" fill="url(#mgShadow)"/>
+
+  <!-- Thick Walnut Coaster + Brass Rim -->
+  <ellipse cx="200" cy="326" rx="116" ry="22" fill="url(#brassEdge)"/>
+  <ellipse cx="200" cy="318" rx="116" ry="22" fill="url(#coasterWood)"/>
+  <ellipse cx="200" cy="315" rx="102" ry="16" fill="#6F492F"/>
+
+  <!-- Warm Tea/Coffee Steam Curls -->
+  <path d="M174 118 C164 100 184 86 174 68" fill="none" stroke="#D5C8B8" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <path d="M210 112 C200 94 220 78 210 58" fill="none" stroke="#D5C8B8" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Butter-Yellow Crescent Moon Ceramic Handle -->
+  <path d="M274 166 C324 164 344 218 318 258 C298 286 266 286 254 274 L262 254 C276 264 294 256 302 238 C312 214 296 188 272 190 Z" fill="url(#moonHandle)"/>
+
+  <!-- Cloud-Contoured Ceramic Mug Body -->
+  <path d="M104 160 C104 160 100 236 106 266 C114 304 150 318 194 318 C238 318 274 304 282 266 C288 236 284 160 284 160 Z" fill="url(#mugCeramic)"/>
+  <!-- Puffy cloud contour lower bulge -->
+  <circle cx="114" cy="242" r="26" fill="url(#mugCeramic)"/>
+  <circle cx="274" cy="242" r="26" fill="url(#mugCeramic)"/>
+  <ellipse cx="194" cy="264" rx="78" ry="48" fill="url(#mugCeramic)"/>
+
+  <!-- Mug Rim & Warm Coffee/Latte Inside -->
+  <ellipse cx="194" cy="158" rx="90" ry="22" fill="#EFE7DA"/>
+  <ellipse cx="194" cy="158" rx="81" ry="17" fill="#7A4E2E"/>
+  <ellipse cx="194" cy="160" rx="68" ry="12" fill="#A97448" opacity="0.7"/>
+  <!-- Cute latte art foam crescent -->
+  <path d="M188 156 A 8 8 0 1 0 198 164 A 6 6 0 1 1 188 156 Z" fill="#F8EFE0"/>
+
+  <!-- Sleepy closed eyes & warm yellow cheeks -->
+  <path d="M152 232 Q162 242 172 232" fill="none" stroke="#5C4033" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M216 232 Q226 242 236 232" fill="none" stroke="#5C4033" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="142" cy="246" rx="11" ry="6.5" fill="#F6C945" opacity="0.72"/>
+  <ellipse cx="246" cy="246" rx="11" ry="6.5" fill="#F6C945" opacity="0.72"/>
+</svg>

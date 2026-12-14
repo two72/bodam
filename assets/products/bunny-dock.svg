@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="walnutTray" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A6B47"/>
+      <stop offset="60%" stop-color="#6F472B"/>
+      <stop offset="100%" stop-color="#4A2E1B"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D7A134"/>
+      <stop offset="50%" stop-color="#FCE08B"/>
+      <stop offset="100%" stop-color="#B07D1E"/>
+    </linearGradient>
+    <linearGradient id="earWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFE7DA"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="316" rx="134" ry="26" fill="url(#shadow)"/>
+
+  <!-- Walnut wood charging dock tray -->
+  <ellipse cx="200" cy="276" rx="132" ry="42" fill="url(#walnutTray)"/>
+  <ellipse cx="200" cy="264" rx="132" ry="40" fill="#8C5F3E"/>
+  <ellipse cx="200" cy="264" rx="116" ry="32" fill="#F8F3EA"/>
+  <!-- Brass wireless charging ring -->
+  <ellipse cx="200" cy="266" rx="68" ry="18" fill="none" stroke="url(#brass)" stroke-width="3.5"/>
+  <!-- Tiny yellow charging LED dot -->
+  <circle cx="200" cy="296" r="4.5" fill="#F6C945"/>
+
+  <!-- Cute upright bunny ears holder at back of dock -->
+  <g transform="translate(0, -10)">
+    <rect x="158" y="106" width="32" height="148" rx="16" transform="rotate(-10 174 180)" fill="url(#earWhite)" stroke="#E3D7C5" stroke-width="2"/>
+    <rect x="166" y="124" width="14" height="106" rx="7" transform="rotate(-10 174 180)" fill="#FCE38A"/>
+
+    <rect x="210" y="106" width="32" height="148" rx="16" transform="rotate(10 226 180)" fill="url(#earWhite)" stroke="#E3D7C5" stroke-width="2"/>
+    <rect x="220" y="124" width="14" height="106" rx="7" transform="rotate(10 226 180)" fill="#FCE38A"/>
+  </g>
+</svg>

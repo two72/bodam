@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="koalaFur" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#B79880"/>
+      <stop offset="65%" stop-color="#8B6A53"/>
+      <stop offset="100%" stop-color="#694D3A"/>
+    </radialGradient>
+    <radialGradient id="koalaBelly" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#E7D8C4"/>
+    </radialGradient>
+    <linearGradient id="walnutBase" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5C3D28"/>
+      <stop offset="50%" stop-color="#8A5E3E"/>
+      <stop offset="100%" stop-color="#543622"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="200" cy="346" rx="115" ry="18" fill="url(#shadow)"/>
+
+  <!-- Walnut base plinth -->
+  <rect x="116" y="318" width="168" height="20" rx="10" fill="url(#walnutBase)"/>
+  <rect x="122" y="315" width="156" height="5" rx="2.5" fill="#E3B34C"/>
+
+  <!-- Big fluffy ears -->
+  <circle cx="106" cy="142" r="48" fill="url(#koalaFur)"/>
+  <circle cx="108" cy="146" r="28" fill="#F8F1E6"/>
+  <circle cx="294" cy="142" r="48" fill="url(#koalaFur)"/>
+  <circle cx="292" cy="146" r="28" fill="#F8F1E6"/>
+
+  <!-- Koala body -->
+  <path d="M104 235 C104 148 144 96 200 96 C256 96 296 148 296 235 C296 296 258 322 200 322 C142 322 104 296 104 235 Z" fill="url(#koalaFur)"/>
+
+  <!-- Cream glowing belly -->
+  <ellipse cx="200" cy="264" rx="68" ry="52" fill="url(#koalaBelly)"/>
+
+  <!-- Glowing circular white eyes -->
+  <circle cx="158" cy="176" r="24" fill="#FFFFFF"/>
+  <circle cx="158" cy="176" r="15" fill="#FFF8DB"/>
+  <circle cx="242" cy="176" r="24" fill="#FFFFFF"/>
+  <circle cx="242" cy="176" r="15" fill="#FFF8DB"/>
+
+  <!-- Cute koala oval nose (warm dark walnut + yellow glow cheek accents) -->
+  <circle cx="134" cy="206" r="12" fill="#F8D466" opacity="0.7"/>
+  <circle cx="266" cy="206" r="12" fill="#F8D466" opacity="0.7"/>
+  <ellipse cx="200" cy="190" rx="14" ry="19" fill="#462F22"/>
+  <ellipse cx="196" cy="184" rx="4" ry="6" fill="#7D5A44" opacity="0.6"/>
+
+  <!-- Hug paws -->
+  <ellipse cx="144" cy="258" rx="18" ry="26" transform="rotate(-22 144 258)" fill="#7B5C47"/>
+  <ellipse cx="256" cy="258" rx="18" ry="26" transform="rotate(22 256 258)" fill="#7B5C47"/>
+</svg>

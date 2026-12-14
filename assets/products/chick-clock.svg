@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="clkShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38251C" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#38251C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#38251C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chickGrad" cx="38%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#FFF5B8"/>
+      <stop offset="48%" stop-color="#F8D866"/>
+      <stop offset="100%" stop-color="#DDA726"/>
+    </radialGradient>
+    <radialGradient id="eggGrad" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F6F1E7"/>
+      <stop offset="100%" stop-color="#DCD1C0"/>
+    </radialGradient>
+    <linearGradient id="brassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE08B"/>
+      <stop offset="45%" stop-color="#D7A134"/>
+      <stop offset="100%" stop-color="#9A6B16"/>
+    </linearGradient>
+    <linearGradient id="walnutDial" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7D5236"/>
+      <stop offset="100%" stop-color="#4B2F1D"/>
+    </linearGradient>
+    <radialGradient id="dialFace" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="80%" stop-color="#F5EFE3"/>
+      <stop offset="100%" stop-color="#E5DAC7"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="200" cy="348" rx="108" ry="18" fill="url(#clkShadow)"/>
+
+  <!-- Walnut stand feet -->
+  <g fill="#D7991E">
+    <ellipse cx="156" cy="333" rx="12" ry="8"/>
+    <ellipse cx="170" cy="336" rx="11" ry="7"/>
+    <ellipse cx="230" cy="336" rx="11" ry="7"/>
+    <ellipse cx="244" cy="333" rx="12" ry="8"/>
+  </g>
+
+  <!-- Cute head tuft -->
+  <path d="M194 74 C187 52 203 44 207 66 C214 50 227 57 213 76 Z" fill="#F2C744"/>
+
+  <!-- Chick head & upper body -->
+  <path d="M108 214 C108 124 146 72 200 72 C254 72 292 124 292 214 Z" fill="url(#chickGrad)"/>
+  <!-- Little wings -->
+  <ellipse cx="102" cy="204" rx="20" ry="32" transform="rotate(14 102 204)" fill="#EBB935"/>
+  <ellipse cx="298" cy="204" rx="20" ry="32" transform="rotate(-14 298 204)" fill="#EBB935"/>
+
+  <!-- Tiny espresso bead eyes & beak (NOT glowing lamp eyes) -->
+  <circle cx="164" cy="134" r="8.5" fill="#2F1E14"/>
+  <circle cx="161.5" cy="131.5" r="2.6" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="236" cy="134" r="8.5" fill="#2F1E14"/>
+  <circle cx="233.5" cy="131.5" r="2.6" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="148" cy="148" rx="9" ry="5.5" fill="#EE9E26" opacity="0.45"/>
+  <ellipse cx="252" cy="148" rx="9" ry="5.5" fill="#EE9E26" opacity="0.45"/>
+  <path d="M190 144 Q200 135 210 144 Q200 160 190 144 Z" fill="#E59819"/>
+
+  <!-- Ceramic eggshell cup -->
+  <path d="M96 202 C96 202 122 216 148 198 C172 218 200 200 200 200 C200 200 228 218 252 198 C278 216 304 202 304 202 C304 286 258 336 200 336 C142 336 96 286 96 202 Z" fill="url(#eggGrad)"/>
+  <path d="M98 204 C118 215 138 204 148 198 C170 216 192 204 200 200 C208 204 230 216 252 198 C262 204 282 215 302 204" fill="none" stroke="#E8DFD0" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Embedded Analog Clock Face inside the eggshell -->
+  <circle cx="200" cy="264" r="56" fill="url(#walnutDial)"/>
+  <circle cx="200" cy="264" r="51" fill="url(#brassRim)"/>
+  <circle cx="200" cy="264" r="46" fill="url(#dialFace)"/>
+
+  <!-- Clock tick marks -->
+  <g fill="#5C4033">
+    <rect x="198.2" y="224" width="3.6" height="8" rx="1.8"/>
+    <rect x="198.2" y="296" width="3.6" height="8" rx="1.8"/>
+    <rect x="160" y="262.2" width="8" height="3.6" rx="1.8"/>
+    <rect x="232" y="262.2" width="8" height="3.6" rx="1.8"/>
+  </g>
+  <g fill="#B39B84">
+    <circle cx="219" cy="231" r="2"/>
+    <circle cx="233" cy="245" r="2"/>
+    <circle cx="233" cy="283" r="2"/>
+    <circle cx="219" cy="297" r="2"/>
+    <circle cx="181" cy="297" r="2"/>
+    <circle cx="167" cy="283" r="2"/>
+    <circle cx="167" cy="245" r="2"/>
+    <circle cx="181" cy="231" r="2"/>
+  </g>
+
+  <!-- Clock Hands (10:10) -->
+  <line x1="200" y1="264" x2="179" y2="251" stroke="#4B2F1D" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="200" y1="264" x2="225" y2="244" stroke="#4B2F1D" stroke-width="3" stroke-linecap="round"/>
+  <line x1="200" y1="264" x2="215" y2="287" stroke="#D7991E" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="200" cy="264" r="4.2" fill="#D7A134"/>
+
+  <!-- Subtle glass specular arc -->
+  <path d="M 164 246 A 42 42 0 0 1 226 230" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+</svg>
