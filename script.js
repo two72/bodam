@@ -135,7 +135,7 @@
       discount: 15,
       price: 38200,
       origPrice: 45000,
-      img: "./assets/products/mooncloud-mug.png?v=2",
+      img: "./assets/products/mooncloud-mug.png?v=3",
       owlViews: false,
       highlights: [
         "도톰한 무광 스톤웨어 머그 2종 + 월넛 우드 뚜껑 & 핸들",
@@ -211,7 +211,7 @@
     {
       title: "달님 구름 세라믹 머그 &amp; 트레이 세트",
       sub: "월넛 우드 뚜껑·손잡이 세라믹 머그 2종과<br />원목 트레이·티스푼이 어우러진 티타임 세트",
-      img: "./assets/products/mooncloud-mug.png?v=2",
+      img: "./assets/products/mooncloud-mug.png?v=3",
       view: "product",
       isOwl: false,
       productId: "mooncloud-mug-set",
