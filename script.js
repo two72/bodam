@@ -100,7 +100,7 @@
       price: 43200,
       origPrice: 48000,
       img: "./assets/products/mushroom-tray.png?v=3",
-      cardImg: "./assets/cards/card-mushroom.jpg?v=2",
+      cardImg: "./assets/cards/card-mushroom.jpg?v=3",
       owlViews: false,
       highlights: [
         "뚜껑을 닫아 먼지 없이 보관하는 투피스 수납 구조",
@@ -121,7 +121,7 @@
       price: 41300,
       origPrice: 47000,
       img: "./assets/products/hedgehog-bookend.png?v=2",
-      cardImg: "./assets/cards/card-hedgehog.jpg?v=2",
+      cardImg: "./assets/cards/card-hedgehog.jpg?v=3",
       owlViews: false,
       highlights: [
         "하단 스틸 웨이트 내장으로 두꺼운 양장본도 안정적 고정",
@@ -142,7 +142,7 @@
       price: 38200,
       origPrice: 45000,
       img: "./assets/products/mooncloud-mug.png?v=3",
-      cardImg: "./assets/cards/card-mug.jpg?v=2",
+      cardImg: "./assets/cards/card-mug.jpg?v=3",
       owlViews: false,
       highlights: [
         "도톰한 무광 스톤웨어 머그 2종 + 월넛 우드 뚜껑 & 핸들",
@@ -163,7 +163,7 @@
       price: 28000,
       origPrice: 28000,
       img: "./assets/products/bunny-dock.png?v=2",
-      cardImg: "./assets/cards/card-bunny.jpg?v=2",
+      cardImg: "./assets/cards/card-bunny.jpg?v=3",
       owlViews: false,
       highlights: [
         "15W 고속 무선 충전 코일 & 브라스 링 가이드",
