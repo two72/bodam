@@ -35,7 +35,7 @@
       discount: 12,
       price: 89000,
       origPrice: 102000,
-      img: "./assets/products/koala-speaker.png",
+      img: "./assets/products/koala-speaker.png?v=2",
       owlViews: false,
       highlights: [
         "360° 풀레인지 사운드 & 패브릭 어쿠스틱 그릴",
@@ -463,7 +463,7 @@
     {
       title: "코지 코알라 우드 스피커",
       sub: "포근한 울 펠트 바디와 월넛 베이스가 어우러진<br />따뜻한 감성의 블루투스 스피커",
-      img: "./assets/products/koala-speaker.png",
+      img: "./assets/products/koala-speaker.png?v=2",
       view: "product",
       isOwl: false,
       productId: "koala-bluetooth-speaker",
