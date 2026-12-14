@@ -26,7 +26,7 @@
       <nav class="nav-left" aria-label="주 메뉴">
         <a href="./brand.html" target="_blank" rel="noopener noreferrer" class="nav-link">브랜드 소개</a>
         <a href="./index.html#new-best" class="nav-link">SHOP</a>
-        <a href="./index.html?open=3d" class="nav-link">눈빛 각도 체험</a>
+        <a href="./index.html?open=3d" class="nav-link">3D 보기</a>
         <a href="./index.html#special-gift" class="nav-link">기프트 세트</a>
       </nav>
 
@@ -54,7 +54,7 @@
       <a href="./brand.html" target="_blank" rel="noopener noreferrer" class="mobile-nav__link">브랜드 소개</a>
       <a href="./index.html" class="mobile-nav__link">홈으로</a>
       <a href="./index.html#new-best" class="mobile-nav__link">SHOP</a>
-      <a href="./index.html?open=3d" class="mobile-nav__link">눈빛 각도 체험</a>
+      <a href="./index.html?open=3d" class="mobile-nav__link">3D 보기</a>
       <a href="./index.html#special-gift" class="mobile-nav__link">기프트 세트</a>
     </div>
   </header>
@@ -69,31 +69,28 @@
         <strong>보보 랜턴 블루투스 무선 스피커</strong>
       </nav>
 
-      <!-- Hero Purchase & Gallery Area -->
+      <!-- Hero Purchase & Multi-Angle Gallery Area -->
       <section class="detail-hero" aria-label="제품 기본 정보">
         <div class="detail-gallery">
           <div class="detail-stage">
+            <span class="detail-stage-badge" id="detailStageBadge">갈색 (우드 브라운) · 옐로우 조명</span>
             <img src="./assets/owl-semi-side.png" alt="보보 랜턴 블루투스 무선 스피커" id="detailMainImg" />
           </div>
           <div class="detail-thumbs" id="detailThumbs">
-            <button type="button" class="thumb-btn is-active" data-src="./assets/owl-semi-side.png">반측면</button>
-            <button type="button" class="thumb-btn" data-src="./assets/owl-front.png">정면</button>
-            <button type="button" class="thumb-btn" data-src="./assets/owl-side.png">측면</button>
-            <button type="button" class="thumb-btn" data-src="./assets/owl-back.png">후면</button>
-            <button type="button" class="thumb-btn" data-src="./부엉이 샘플.png">3면 보기</button>
+            <!-- Populated dynamically per selected fur color -->
           </div>
         </div>
 
         <div class="detail-info">
           <div class="detail-tag-row">
             <span class="detail-badge">SIGNATURE</span>
-            <span class="detail-subtag">BODAM ORIGINAL · 2700K MOOD LANTERN &amp; SPEAKER</span>
+            <span class="detail-subtag">보보 랜턴 본체 + 나무 밑둥 블루투스 스피커 세트</span>
           </div>
 
           <h1 class="detail-title">[NEW] 보보 랜턴 블루투스 무선 스피커</h1>
           <p class="detail-lead">
-            부드러운 울 펠트 실루엣과 천연 월넛 우드 아치 핸들, 그리고 두 눈의 구형 프로스트 렌즈에서 퍼지는
-            2700K 웜 옐로우 무드 조명을 하나로 담은 보담의 시그니처 포터블 오브제입니다.
+            부드러운 울 펠트 부엉이 랜턴 본체(갈색 · 흰색 2컬러)와 화이트/옐로우 2색 전환 눈 조명,
+            그리고 보보 랜턴을 올려두면 음성 대화로 백색소음을 재생하는 나무 밑둥 블루투스 무선 스피커가 한 세트로 구성되었습니다.
           </p>
 
           <div class="detail-price-box">
@@ -102,14 +99,46 @@
               <strong class="detail-price" id="detailUnitPrice">74,800원</strong>
               <span class="detail-orig">88,000원</span>
             </div>
-            <p class="detail-benefit-note">회원가입 3,000원 웰컴 쿠폰 적용 가능 · 오가닉 코튼 파우치 증정</p>
+            <p class="detail-benefit-note">회원가입 3,000원 웰컴 쿠폰 적용 가능 · 본체 + 나무 밑둥 스피커 베이스 구성</p>
+          </div>
+
+          <!-- Option 1: Fur Color (Brown / White) -->
+          <div class="detail-option-group">
+            <div class="detail-option-label">
+              <strong>1. 털 컬러 선택</strong>
+              <span id="selectedFurLabel">갈색 (우드 브라운)</span>
+            </div>
+            <div class="detail-swatch-row" id="furColorGroup">
+              <button type="button" class="detail-choice-btn is-active" data-fur="brown">
+                <span class="detail-dot detail-dot--brown"></span>갈색 (우드 브라운)
+              </button>
+              <button type="button" class="detail-choice-btn" data-fur="white">
+                <span class="detail-dot detail-dot--white"></span>흰색 (스노우 화이트)
+              </button>
+            </div>
+          </div>
+
+          <!-- Option 2: Eye Light Color (Yellow / White) -->
+          <div class="detail-option-group">
+            <div class="detail-option-label">
+              <strong>2. 눈 조명 컬러 모드 (본체 전환 지원)</strong>
+              <span id="selectedLightLabel">옐로우 (2700K 웜)</span>
+            </div>
+            <div class="detail-swatch-row" id="eyeLightGroup">
+              <button type="button" class="detail-choice-btn is-active" data-light="yellow">
+                <span class="detail-dot detail-dot--yellow-light"></span>옐로우 조명 (2700K)
+              </button>
+              <button type="button" class="detail-choice-btn" data-light="white">
+                <span class="detail-dot detail-dot--white-light"></span>화이트 조명 (5500K)
+              </button>
+            </div>
           </div>
 
           <ul class="detail-highlights">
-            <li>구형 프로스트 렌즈 + 가동형 눈꺼풀 (±35° 눈빛 각도 조절)</li>
-            <li>3단계 터치 밝기 조절 (2700K 웜 옐로우 무드 라이트)</li>
-            <li>따뜻한 중저음 밸런스의 무선 블루투스 스피커 내장</li>
-            <li>천연 월넛 우드 아치 손잡이 &amp; USB-C 무선 최대 12시간 사용</li>
+            <li>털 색상 2종 선택: 포근한 <strong>갈색(브라운)</strong> · 산뜻한 <strong>흰색(화이트)</strong></li>
+            <li>눈 조명 2색 전환: <strong>옐로우(2700K)</strong> / <strong>화이트(5500K)</strong> + ±35° 눈꺼풀 각도 조절</li>
+            <li><strong>나무 밑둥 블루투스 스피커</strong> 위에 랜턴을 올리면 음성 호출("보보야") 및 백색소음 재생</li>
+            <li>하단 나무 밑둥 스피커 작동용 <strong>AA 건전지 장착 지원</strong></li>
           </ul>
 
           <div class="detail-qty-row">
@@ -125,25 +154,118 @@
             <button type="button" class="btn-primary" id="detailCartBtn">
               장바구니 담기 (<span id="detailTotalPrice">74,800원</span>)
             </button>
-            <a href="./index.html?open=3d" class="btn-secondary">눈빛 각도 체험하기</a>
+            <a href="./index.html?open=3d" class="btn-secondary">3D 보기</a>
           </div>
 
           <div class="detail-shipping-card">
-            <div><strong>배송 안내</strong><span>무료배송 (평일 오후 2시 이전 주문 시 당일 출고)</span></div>
-            <div><strong>품질 보증</strong><span>구매일로부터 1년 무상 A/S 지원</span></div>
-            <div><strong>패키지</strong><span>보보 랜턴 본품, USB-C 충전 케이블, 오가닉 코튼 파우치, 사용 설명서</span></div>
+            <div><strong>제품 구성</strong><span>보보 랜턴(본체) + 나무 밑둥 블루투스 무선 스피커 + USB-C 케이블 + 오가닉 파우치</span></div>
+            <div><strong>배터리 안내</strong><span>본체 USB-C 충전 / 하단 나무 밑둥 스피커 <strong>AA 건전지 장착 필요</strong></span></div>
+            <div><strong>배송 안내</strong><span>무료배송 (평일 오후 2시 이전 주문 시 당일 출고) · 1년 무상 A/S</span></div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- Detail Craftsmanship Showcase -->
-    <section class="detail-section-band detail-section-band--warm" aria-label="디테일 포인트">
+    <!-- 01. Color Edition Showcase (Brown & White) -->
+    <section class="detail-section-band detail-section-band--warm" aria-label="털 색상 2종 소개">
       <div class="container">
         <div class="detail-section-head">
-          <span class="detail-section-eyebrow">CRAFT &amp; DETAIL</span>
-          <h2>손끝에서 느껴지는 소재와 구조의 완성도</h2>
-          <p>작은 부엉이 실루엣 안에 조명의 각도, 촉감, 휴대의 편의성까지 세심하게 설계했습니다.</p>
+          <span class="detail-section-eyebrow">01 · COLOR EDITION</span>
+          <h2>공간의 우드 톤에 맞추는 2가지 부엉이 털 컬러</h2>
+          <p>어두운 월넛 가구부터 밝은 화이트 오크 침실까지, 인테리어 분위기에 맞춰 갈색과 흰색 중 선택할 수 있습니다.</p>
+        </div>
+
+        <div class="detail-color-split">
+          <div class="detail-color-photo">
+            <img src="./assets/detail/bobo-colors.jpg" alt="침실 원목 협탁 위에 나란히 놓인 갈색과 흰색 보보 랜턴" />
+          </div>
+          <div class="detail-color-cards">
+            <article class="detail-color-card">
+              <span class="detail-color-card__swatch detail-dot--brown"></span>
+              <div>
+                <h3>01. 갈색 (우드 브라운 · Wood Brown)</h3>
+                <p>
+                  깊은 코코아 브라운 머리·날개 깃털과 따뜻한 크림 복부 펠트가 어우러진 오리지널 컬러입니다.
+                  천연 호두나무 아치 손잡이와 가장 클래식하게 어우러지며 숲속 오두막 같은 안정감을 전합니다.
+                </p>
+              </div>
+            </article>
+
+            <article class="detail-color-card">
+              <span class="detail-color-card__swatch detail-dot--white"></span>
+              <div>
+                <h3>02. 흰색 (스노우 화이트 · Snow White)</h3>
+                <p>
+                  부드러운 눈송이를 닮은 크림 아이보리 펠트로 마감된 화이트 에디션입니다.
+                  밝은 우드 가구, 화이트 침구, 베이지 패브릭 인테리어에 두었을 때 공간을 한층 화사하고 포근하게 밝혀 줍니다.
+                </p>
+              </div>
+            </article>
+
+            <div class="detail-swatch-row">
+              <button type="button" class="detail-choice-btn" data-jump-fur="brown">
+                <span class="detail-dot detail-dot--brown"></span>상단 갤러리 갈색 보기
+              </button>
+              <button type="button" class="detail-choice-btn" data-jump-fur="white">
+                <span class="detail-dot detail-dot--white"></span>상단 갤러리 흰색 보기
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Eye Light Color Switcher (Yellow / White) -->
+    <section class="detail-section-band" id="lightLabSection" aria-label="눈 조명 색감 전환 체험">
+      <div class="container">
+        <div class="detail-section-head">
+          <span class="detail-section-eyebrow">02 · DUAL EYE LIGHTING</span>
+          <h2>기분과 시간에 따라 바꾸는 눈 조명: 옐로우 &amp; 화이트</h2>
+          <p>버튼 하나로 두 눈의 프로스트 렌즈 빛 색상을 <strong>화이트</strong>와 <strong>옐로우</strong>로 자유롭게 바꿀 수 있습니다.</p>
+        </div>
+
+        <div class="detail-light-lab">
+          <div class="detail-light-preview" id="lightLabPreview">
+            <div class="detail-light-ambient is-yellow" id="lightLabAmbient"></div>
+            <img src="./assets/owl-front.png" alt="눈 조명 컬러 전환 미리보기" id="lightLabImg" />
+            <span class="detail-eye-glow detail-eye-glow--left is-yellow" id="eyeGlowLeft"></span>
+            <span class="detail-eye-glow detail-eye-glow--right is-yellow" id="eyeGlowRight"></span>
+          </div>
+
+          <div class="detail-light-info">
+            <span class="detail-section-eyebrow" style="color: #f6c945;">LIGHT COLOR CONTROL</span>
+            <h3 id="lightLabTitle">2700K 웜 옐로우 — 숙면을 돕는 포근한 온기</h3>
+            <p id="lightLabDesc">
+              잠들기 전 눈이 부시지 않도록 설계된 따뜻한 전구색 무드 조명입니다.
+              가동형 눈꺼풀을 아래로 틸트하면 간접광처럼 은은하게 퍼져 깊은 휴식에 집중할 수 있습니다.
+            </p>
+
+            <div class="detail-light-tabs" id="lightLabTabs">
+              <button type="button" class="detail-light-tab is-active" data-lab-light="yellow">
+                <span class="detail-dot detail-dot--yellow-light"></span>옐로우 조명 (2700K)
+              </button>
+              <button type="button" class="detail-light-tab" data-lab-light="white">
+                <span class="detail-dot detail-dot--white-light"></span>화이트 조명 (5500K)
+              </button>
+            </div>
+
+            <div class="detail-light-spec-note" id="lightLabNote">
+              <strong>추천 사용 시간 · 취침 전 / 휴식 타임</strong><br />
+              · 노란빛 2700K 색온도로 멜라토닌 분비를 방해하지 않는 아늑한 침실 무드 연출<br />
+              · 3단계 터치 밝기 조절 및 ±35° 눈꺼풀 각도 조절 지원
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Craftsmanship & Multi-Angle Showcase -->
+    <section class="detail-section-band detail-section-band--warm" aria-label="다각도 디테일 포인트">
+      <div class="container">
+        <div class="detail-section-head">
+          <span class="detail-section-eyebrow">03 · CRAFT &amp; MULTI-ANGLE</span>
+          <h2>여러 각도에서 완성된 조형과 디테일</h2>
+          <p>정면, 측면, 후면 어디에서 바라보아도 자연스러운 부엉이 실루엣과 소재의 밀도를 느낄 수 있습니다.</p>
         </div>
 
         <div class="detail-feature-grid">
@@ -152,8 +274,8 @@
               <img src="./assets/owl-detail-face.png" alt="보보 랜턴 구형 프로스트 렌즈와 눈꺼풀 디테일" />
             </div>
             <div class="detail-feature-card__body">
-              <h3>±35° 가동형 눈꺼풀 &amp; 프로스트 렌즈</h3>
-              <p>눈꺼풀 셔터를 위아래로 움직여 독서용 직진광부터 침실 무드등용 간접광까지 빛 방향을 자유롭게 조절할 수 있습니다.</p>
+              <h3>±35° 가동형 눈꺼풀 &amp; 2색 프로스트 눈</h3>
+              <p>눈꺼풀 셔터를 움직여 빛의 방향을 조절하고, 화이트·옐로우 2가지 눈 조명으로 낮과 밤의 분위기를 바꿉니다.</p>
             </div>
           </article>
 
@@ -162,26 +284,139 @@
               <img src="./assets/owl-detail-handle.png" alt="천연 월넛 우드 아치 핸들과 브라스 리벳" />
             </div>
             <div class="detail-feature-card__body">
-              <h3>천연 월넛 핸들 &amp; 브라스 리벳</h3>
-              <p>매끄럽게 가공한 호두나무 아치 손잡이와 황동 리벳이 결합되어 거실·침실·캠핑 테이블 어디든 가볍게 들고 이동할 수 있습니다.</p>
+              <h3>천연 월넛 아치 핸들 &amp; 브라스 리벳</h3>
+              <p>나뭇가지처럼 둥글게 깎은 호두나무 손잡이와 무광 브라스 리벳이 결합되어 집 안 어디든 가볍게 들고 이동할 수 있습니다.</p>
             </div>
           </article>
 
           <article class="detail-feature-card">
             <div class="detail-feature-card__img">
-              <img src="./assets/owl-detail-feet.png" alt="보보 랜턴 하단 안정적인 스탠드 피트 디테일" />
+              <img src="./assets/owl-detail-feet.png" alt="보보 랜턴 하단 스탠드 피트 디테일" />
             </div>
             <div class="detail-feature-card__body">
-              <h3>안정적인 피트 &amp; 360° 어쿠스틱</h3>
-              <p>협탁 위에서도 흔들림 없이 자리 잡는 스탠드 구조와 포근한 패브릭 바디가 어우러져 편안한 사운드를 전합니다.</p>
+              <h3>안정적인 스탠드 피트 &amp; 펠트 깃털</h3>
+              <p>바닥면이 편평하게 설계되어 협탁 위는 물론 하단 나무 밑둥 스피커 위에도 흔들림 없이 안정적으로 안착합니다.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="detail-lifestyle-duo">
+          <article class="detail-lifestyle-card">
+            <img src="./assets/detail/bobo-carry.jpg" alt="월넛 아치 손잡이를 손에 들고 이동하는 모습" />
+            <div class="detail-lifestyle-card__caption">
+              <strong>휴대하기 좋은 아치 핸들 디자인</strong>
+              약 680g의 부담 없는 무게와 부드러운 원목 곡선 손잡이로 거실·침실·서재 어디든 손쉽게 옮겨 둘 수 있습니다.
+            </div>
+          </article>
+          <article class="detail-lifestyle-card">
+            <img src="./assets/detail/bobo-lifestyle.jpg" alt="포근한 니트 블랭킷과 책 옆에 놓인 보보 랜턴" />
+            <div class="detail-lifestyle-card__caption">
+              <strong>우드 인테리어와 완벽한 조화</strong>
+              따뜻한 블랭킷, 원목 책상, 머그잔 곁에 두는 것만으로도 고요하고 아늑한 숲속 서재 분위기를 완성합니다.
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Lifestyle & Space Placement -->
-    <section class="detail-section-band" aria-label="공간 연출">
+    <!-- 04. Set Composition: Bobo Lantern + Tree Stump Speaker + AA Battery -->
+    <section class="detail-section-band" id="compositionSection" aria-label="제품 구성 및 나무 밑둥 스피커">
+      <div class="container">
+        <div class="detail-section-head">
+          <span class="detail-section-eyebrow">04 · SET COMPOSITION</span>
+          <h2>보보 랜턴 본체 + 나무 밑둥 블루투스 무선 스피커 구성</h2>
+          <p>
+            보보 랜턴 블루투스 무선 스피커는 <strong>상단 보보 랜턴(본체)</strong>과
+            <strong>하단 나무 밑둥 모양 블루투스 무선 스피커</strong> 2단 결합 세트로 구성되어 있습니다.
+          </p>
+        </div>
+
+        <div class="detail-composition-grid">
+          <div class="detail-composition-img">
+            <img src="./assets/detail/bobo-stump-speaker.jpg" alt="나무 밑둥 블루투스 무선 스피커 위에 올라간 보보 랜턴 본체" />
+          </div>
+
+          <div class="detail-part-list">
+            <article class="detail-part-card">
+              <span class="detail-part-badge">PART 01 · 상단 본체</span>
+              <h3>보보 랜턴 (무드 조명 본체)</h3>
+              <p>
+                울 펠트 바디(갈색 · 흰색 선택)와 화이트/옐로우 전환 눈 조명, 가동형 눈꺼풀, 월넛 손잡이로 구성된 무드 랜턴입니다.
+                USB-C 충전 방식으로 단독 휴대가 가능합니다.
+              </p>
+            </article>
+
+            <article class="detail-part-card">
+              <span class="detail-part-badge">PART 02 · 하단 베이스</span>
+              <h3>나무 밑둥 블루투스 무선 스피커</h3>
+              <p>
+                자연스러운 나무껍질 외형과 나이테 결이 새겨진 원목 상판(- / 마이크 음소거 / + 터치 버튼), 360° 블랙 메쉬 스피커 그릴을 갖춘
+                전용 블루투스 무선 스피커입니다. 보보 랜턴을 중앙 원형 도크 위에 올려두면 바로 연동됩니다.
+              </p>
+            </article>
+
+            <div class="detail-battery-alert" role="note">
+              <span style="font-size: 20px; line-height: 1;">🔋</span>
+              <div>
+                <strong>필수 확인 · 하단 나무 밑둥 스피커 AA 건전지 장착 안내</strong><br />
+                하단의 나무 밑둥 모양 블루투스 무선 스피커는 <strong>밑둥 바닥면 배터리 커버를 열어 AA 건전지를 넣어야 작동</strong>합니다.
+                AA 건전지를 장착한 뒤 랜턴 본체를 올려 음성 기능과 블루투스 스피커를 사용해 주세요.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Voice Interaction & White Noise Guide -->
+    <section class="detail-section-band detail-section-band--warm" id="voiceGuideSection" aria-label="음성 호출 및 백색소음 사용법">
+      <div class="container">
+        <div class="detail-voice-box">
+          <div class="detail-section-head" style="margin-bottom: 8px;">
+            <span class="detail-section-eyebrow">05 · HOW TO USE · VOICE &amp; WHITE NOISE</span>
+            <h2>나무 밑둥 스피커에 랜턴을 올리고 "보보야" 불러보세요</h2>
+            <p>
+              AA 건전지를 넣은 나무 밑둥 블루투스 스피커 위에 보보 랜턴을 올려두면 음성 대화가 활성화됩니다.
+            </p>
+          </div>
+
+          <div class="detail-voice-steps" id="voiceStepsGrid">
+            <article class="detail-voice-step" data-vstep="0">
+              <span class="detail-voice-step__who detail-voice-step__who--user">STEP 01 · 도킹 &amp; 호출</span>
+              <p class="detail-voice-step__line">"보보야"</p>
+              <p class="detail-voice-step__note">나무 밑둥 스피커(AA 건전지 장착) 위에 보보 랜턴을 올려두고 이름을 부릅니다.</p>
+            </article>
+
+            <article class="detail-voice-step" data-vstep="1">
+              <span class="detail-voice-step__who detail-voice-step__who--bobo">STEP 02 · 보보 응답</span>
+              <p class="detail-voice-step__line">"네, 무엇을 도와드릴까요?"</p>
+              <p class="detail-voice-step__note">하단 나무 밑둥 스피커가 다정한 음성으로 호출에 응답하며 대기합니다.</p>
+            </article>
+
+            <article class="detail-voice-step" data-vstep="2">
+              <span class="detail-voice-step__who detail-voice-step__who--user">STEP 03 · 요청하기</span>
+              <p class="detail-voice-step__line">"백색소음 틀어줘."</p>
+              <p class="detail-voice-step__note">잠들기 전이나 집중이 필요할 때 원하는 사운드를 말로 요청합니다.</p>
+            </article>
+
+            <article class="detail-voice-step" data-vstep="3">
+              <span class="detail-voice-step__who detail-voice-step__who--bobo">STEP 04 · 수면 재생</span>
+              <p class="detail-voice-step__line">"잠들기 전 듣기 좋은 백색소음을 재생해 드릴게요."</p>
+              <p class="detail-voice-step__note">부드러운 숲속 백색소음이 360° 스피커 그릴을 통해 은은하게 재생됩니다.</p>
+            </article>
+          </div>
+
+          <div class="detail-voice-controls">
+            <button type="button" class="btn-primary" id="voiceDemoPlayBtn">음성 사용법 &amp; 백색소음 체험 재생</button>
+            <button type="button" class="btn-secondary" id="voiceDemoStopBtn" hidden>백색소음 정지</button>
+            <span class="detail-voice-status" id="voiceDemoStatus">버튼을 눌러 "보보야" 대화 흐름과 수면 백색소음을 미리 들어보세요.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Lifestyle & 3D Preview -->
+    <section class="detail-section-band" aria-label="공간 연출 및 3D 보기">
       <div class="container">
         <div class="detail-lifestyle-banner">
           <div class="detail-lifestyle-banner__img">
@@ -189,18 +424,18 @@
           </div>
           <div class="detail-lifestyle-banner__text">
             <span class="detail-section-eyebrow">IN YOUR SPACE</span>
-            <h3>내 침실 분위기에 딱 맞는 2700K 온기</h3>
+            <h3>360° 입체 모델로 내 공간의 빛과 각도를 먼저 확인해 보세요</h3>
             <p>
-              잠들기 전 은은한 음악과 함께 켜 두면 눈부심 없는 2700K 전구색 빛이 공간을 포근하게 감싸줍니다.
-              메인 페이지에서 눈빛 각도와 조명 밝기 시뮬레이션을 직접 체험해 보세요.
+              잠들기 전 백색소음과 함께 켜 두면 포근한 온기가 공간을 감싸줍니다.
+              보보 랜턴의 입체 비율과 눈꺼풀 각도·조명 변화를 3D 뷰어로 직접 돌려보며 살펴보세요.
             </p>
-            <a href="./index.html?open=3d" class="btn-primary">눈빛 각도 체험하기</a>
+            <a href="./index.html?open=3d" class="btn-primary">3D 보기</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Specifications Table -->
+    <!-- 07. Specifications Table -->
     <section class="detail-section-band detail-section-band--warm" aria-label="제품 상세 스펙">
       <div class="container">
         <div class="detail-section-head">
@@ -215,28 +450,36 @@
               <td>보보 랜턴 블루투스 무선 스피커 (Bobo Lantern)</td>
             </tr>
             <tr>
-              <th scope="row">크기 / 무게</th>
-              <td>약 165 × 150 × 220 mm (손잡이 포함 실측 22cm) / 약 680g</td>
+              <th scope="row">제품 구성</th>
+              <td>보보 랜턴(본체) + 나무 밑둥 블루투스 무선 스피커 베이스 + USB-C 충전 케이블 + 오가닉 코튼 파우치</td>
             </tr>
             <tr>
-              <th scope="row">광원 &amp; 색온도</th>
-              <td>2700K 웜 옐로우 LED · 3단계 터치 밝기 조절</td>
+              <th scope="row">털 색상 (2종)</th>
+              <td>갈색 (우드 브라운) / 흰색 (스노우 화이트)</td>
+            </tr>
+            <tr>
+              <th scope="row">눈 조명 색상 (2종)</th>
+              <td>옐로우 (2700K 웜 무드등) · 화이트 (5500K 퓨어 라이트) 전환 지원 · 3단계 밝기 조절</td>
             </tr>
             <tr>
               <th scope="row">눈빛 각도 조절</th>
               <td>가동형 눈꺼풀 셔터 후드 (±35° 틸트)</td>
             </tr>
             <tr>
-              <th scope="row">스피커 연결</th>
-              <td>무선 블루투스 연결 지원</td>
+              <th scope="row">음성 및 사운드 기능</th>
+              <td>나무 밑둥 스피커 도킹 시 "보보야" 음성 호출 응답 및 백색소음 재생 / 무선 블루투스 스피커</td>
             </tr>
             <tr>
-              <th scope="row">배터리 &amp; 충전</th>
-              <td>1회 완충 시 무선 최대 12시간 사용 / USB-C 고속 충전</td>
+              <th scope="row">전원 및 배터리</th>
+              <td>랜턴 본체: USB-C 무선 최대 12시간 / <strong>하단 나무 밑둥 스피커: AA 건전지 장착 작동</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">크기 / 무게</th>
+              <td>랜턴 본체 약 165 × 150 × 220 mm (손잡이 포함 약 22cm) / 약 680g (스피커 베이스 별도)</td>
             </tr>
             <tr>
               <th scope="row">주요 소재</th>
-              <td>천연 월넛 원목, 브라스, 울 펠트 텍스처 패브릭, 프로스트 폴리카보네이트</td>
+              <td>천연 월넛 원목, 원목 나이테·나무껍질 마감 베이스, 브라스, 울 펠트 텍스처 패브릭</td>
             </tr>
           </tbody>
         </table>
@@ -259,7 +502,7 @@
       <div class="footer-links">
         <div class="footer-col">
           <a href="./index.html">홈으로</a>
-          <a href="./index.html?open=3d">눈빛 각도 체험</a>
+          <a href="./index.html?open=3d">3D 보기</a>
         </div>
         <div class="footer-col">
           <a href="./index.html#special-gift">기프트 세트</a>
@@ -279,8 +522,34 @@
     (() => {
       const unitPrice = 74800;
       let qty = 1;
+      let selectedFur = "brown";
+      let selectedLight = "yellow";
+
+      const GALLERIES = {
+        brown: [
+          { label: "반측면", src: "./assets/owl-semi-side.png" },
+          { label: "정면", src: "./assets/owl-front.png" },
+          { label: "측면", src: "./assets/owl-side.png" },
+          { label: "후면", src: "./assets/owl-back.png" },
+          { label: "3면 도안", src: "./부엉이 샘플.png" },
+          { label: "컬러 비교", src: "./assets/detail/bobo-colors.jpg" },
+          { label: "스피커 결합", src: "./assets/detail/bobo-stump-speaker.jpg" },
+          { label: "휴대 연출", src: "./assets/detail/bobo-carry.jpg" },
+          { label: "감성 연출", src: "./assets/detail/bobo-lifestyle.jpg" }
+        ],
+        white: [
+          { label: "반측면(화이트)", src: "./assets/detail/bobo-white-solo.jpg" },
+          { label: "정면(화이트)", src: "./assets/detail/owl-white-front.png" },
+          { label: "후면(화이트)", src: "./assets/detail/owl-white-back.png" },
+          { label: "컬러 비교", src: "./assets/detail/bobo-colors.jpg" },
+          { label: "스피커 결합", src: "./assets/detail/bobo-stump-speaker.jpg" },
+          { label: "감성 연출", src: "./assets/detail/bobo-lifestyle.jpg" }
+        ]
+      };
+
       const mainImg = document.getElementById("detailMainImg");
-      const thumbs = document.querySelectorAll("#detailThumbs .thumb-btn");
+      const thumbsWrap = document.getElementById("detailThumbs");
+      const stageBadge = document.getElementById("detailStageBadge");
       const qtyVal = document.getElementById("qtyValue");
       const totalEl = document.getElementById("detailTotalPrice");
       const toast = document.getElementById("detailToast");
@@ -294,15 +563,92 @@
         toast.textContent = msg;
         toast.classList.add("is-visible");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
+        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
       }
 
-      thumbs.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          thumbs.forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          mainImg.src = btn.dataset.src;
+      function updateStageBadge() {
+        const furText = selectedFur === "brown" ? "갈색 (우드 브라운)" : "흰색 (스노우 화이트)";
+        const lightText = selectedLight === "yellow" ? "옐로우 조명" : "화이트 조명";
+        stageBadge.textContent = `${furText} · ${lightText}`;
+        document.getElementById("selectedFurLabel").textContent = furText;
+        document.getElementById("selectedLightLabel").textContent =
+          selectedLight === "yellow" ? "옐로우 (2700K 웜)" : "화이트 (5500K 퓨어)";
+      }
+
+      function renderThumbs(keepIndex = 0) {
+        const items = GALLERIES[selectedFur];
+        const activeIdx = Math.min(keepIndex, items.length - 1);
+        thumbsWrap.innerHTML = items
+          .map(
+            (item, idx) =>
+              `<button type="button" class="thumb-btn ${idx === activeIdx ? "is-active" : ""}" data-src="${item.src}">${item.label}</button>`
+          )
+          .join("");
+        mainImg.src = items[activeIdx].src;
+
+        thumbsWrap.querySelectorAll(".thumb-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            thumbsWrap.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            mainImg.src = btn.dataset.src;
+          });
         });
+      }
+
+      function setFurColor(fur, scrollTopGallery = false) {
+        selectedFur = fur;
+        document.querySelectorAll("#furColorGroup .detail-choice-btn").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.fur === fur);
+        });
+        document.getElementById("lightLabImg").src =
+          fur === "brown" ? "./assets/owl-front.png" : "./assets/detail/owl-white-front.png";
+        renderThumbs(0);
+        updateStageBadge();
+        if (scrollTopGallery) {
+          window.scrollTo({ top: 120, behavior: "smooth" });
+        }
+      }
+
+      function setEyeLight(light) {
+        selectedLight = light;
+        document.querySelectorAll("#eyeLightGroup .detail-choice-btn").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.light === light);
+        });
+        document.querySelectorAll("#lightLabTabs .detail-light-tab").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.labLight === light);
+        });
+
+        const isYellow = light === "yellow";
+        const ambient = document.getElementById("lightLabAmbient");
+        const eyeL = document.getElementById("eyeGlowLeft");
+        const eyeR = document.getElementById("eyeGlowRight");
+        ambient.className = "detail-light-ambient " + (isYellow ? "is-yellow" : "is-white");
+        eyeL.className = "detail-eye-glow detail-eye-glow--left " + (isYellow ? "is-yellow" : "is-white");
+        eyeR.className = "detail-eye-glow detail-eye-glow--right " + (isYellow ? "is-yellow" : "is-white");
+
+        document.getElementById("lightLabTitle").textContent = isYellow
+          ? "2700K 웜 옐로우 — 숙면을 돕는 포근한 온기"
+          : "5500K 퓨어 화이트 — 맑고 선명한 데일리 조명";
+        document.getElementById("lightLabDesc").textContent = isYellow
+          ? "잠들기 전 눈이 부시지 않도록 설계된 따뜻한 전구색 무드 조명입니다. 가동형 눈꺼풀을 아래로 틸트하면 간접광처럼 은은하게 퍼져 깊은 휴식에 집중할 수 있습니다."
+          : "독서나 책상 위 은은한 보조 조명으로 사용하기 좋은 깨끗한 화이트 톤 조명입니다. 눈꺼풀 셔터를 위로 열면 앞쪽 책이나 테이블을 또렷하게 비춰줍니다.";
+        document.getElementById("lightLabNote").innerHTML = isYellow
+          ? "<strong>추천 사용 시간 · 취침 전 / 휴식 타임</strong><br />· 노란빛 2700K 색온도로 눈의 피로를 덜어주는 아늑한 침실 무드 연출<br />· 3단계 터치 밝기 조절 및 ±35° 눈꺼풀 각도 조절 지원"
+          : "<strong>추천 사용 시간 · 독서 / 데스크 타임</strong><br />· 깨끗한 5500K 화이트 광원으로 시야가 선명한 테이블 무드 연출<br />· 3단계 터치 밝기 조절 및 ±35° 눈꺼풀 각도 조절 지원";
+        updateStageBadge();
+      }
+
+      document.querySelectorAll("#furColorGroup .detail-choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setFurColor(btn.dataset.fur));
+      });
+      document.querySelectorAll("[data-jump-fur]").forEach((btn) => {
+        btn.addEventListener("click", () => setFurColor(btn.dataset.jumpFur, true));
+      });
+      document.querySelectorAll("#eyeLightGroup .detail-choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setEyeLight(btn.dataset.light));
+      });
+      document.querySelectorAll("#lightLabTabs .detail-light-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setEyeLight(btn.dataset.labLight));
       });
 
       document.getElementById("qtyMinusBtn").addEventListener("click", () => {
@@ -322,8 +668,99 @@
       });
 
       document.getElementById("detailCartBtn").addEventListener("click", () => {
-        showToast(`보보 랜턴 ${qty}개를 장바구니에 담았어요 (데모)`);
+        const furName = selectedFur === "brown" ? "갈색" : "흰색";
+        const lightName = selectedLight === "yellow" ? "옐로우 조명" : "화이트 조명";
+        showToast(`보보 랜턴 (${furName} · ${lightName} · 나무 밑둥 스피커 포함) ${qty}개를 장바구니에 담았어요`);
       });
+
+      // Voice + Gentle Web Audio White Noise Simulator
+      const voiceSteps = document.querySelectorAll("#voiceStepsGrid .detail-voice-step");
+      const playBtn = document.getElementById("voiceDemoPlayBtn");
+      const stopBtn = document.getElementById("voiceDemoStopBtn");
+      const statusEl = document.getElementById("voiceDemoStatus");
+      let audioCtx = null;
+      let noiseSource = null;
+      let noiseGain = null;
+      let stepTimers = [];
+
+      function stopVoiceAndNoise() {
+        stepTimers.forEach((t) => clearTimeout(t));
+        stepTimers = [];
+        voiceSteps.forEach((s) => s.classList.remove("is-active"));
+        if (noiseSource) {
+          try { noiseSource.stop(); } catch (_) {}
+          noiseSource.disconnect();
+          noiseSource = null;
+        }
+        if (noiseGain) {
+          noiseGain.disconnect();
+          noiseGain = null;
+        }
+        stopBtn.hidden = true;
+        playBtn.disabled = false;
+        statusEl.textContent = "버튼을 눌러 \"보보야\" 대화 흐름과 수면 백색소음을 미리 들어보세요.";
+      }
+
+      function startSoftWhiteNoise() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const bufferSize = audioCtx.sampleRate * 2;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + 0.03 * white) / 1.03;
+            lastOut = data[i];
+            data[i] *= 1.8;
+          }
+          noiseSource = audioCtx.createBufferSource();
+          noiseSource.buffer = buffer;
+          noiseSource.loop = true;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 900;
+
+          noiseGain = audioCtx.createGain();
+          noiseGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          noiseGain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.8);
+
+          noiseSource.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(audioCtx.destination);
+          noiseSource.start();
+        } catch (_) {}
+      }
+
+      playBtn.addEventListener("click", () => {
+        stopVoiceAndNoise();
+        playBtn.disabled = true;
+        stopBtn.hidden = false;
+        const lines = [
+          "1단계 · 사용자: \"보보야\" 호출 중...",
+          "2단계 · 보보 스피커: \"네, 무엇을 도와드릴까요?\"",
+          "3단계 · 사용자: \"백색소음 틀어줘.\"",
+          "4단계 · 보보 스피커: \"잠들기 전 듣기 좋은 백색소음을 재생해 드릴게요.\" (재생 중)"
+        ];
+        lines.forEach((txt, idx) => {
+          const timer = setTimeout(() => {
+            voiceSteps.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+            statusEl.textContent = txt;
+            if (idx === 3) {
+              startSoftWhiteNoise();
+              playBtn.disabled = false;
+            }
+          }, idx * 1050);
+          stepTimers.push(timer);
+        });
+      });
+
+      stopBtn.addEventListener("click", stopVoiceAndNoise);
 
       const mobileMenuBtn = document.getElementById("detailMobileMenuBtn");
       const mobileNav = document.getElementById("detailMobileNav");
@@ -332,6 +769,10 @@
           mobileNav.hidden = !mobileNav.hidden;
         });
       }
+
+      // Initialize default Brown + Yellow state
+      setFurColor("brown");
+      setEyeLight("yellow");
     })();
   </script>
 </body>

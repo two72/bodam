@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>브랜드 소개 — 숲속의 작은 온기 | BODAM</title>
+  <title>브랜드 소개 — 브랜드 비전과 콘셉트 | BODAM</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <!-- 1. Top Announcement Bar -->
-  <div class="top-banner" role="region" aria-label="브랜드 안내">
-    <a href="./index.html#new-best" class="top-banner__btn">
-      BODAM STUDIO — <strong>숲속 동물들의 온기를 담은 우드 리빙 오브제</strong>
+  <div class="top-banner" role="region" aria-label="브랜드 스토리 안내">
+    <a href="#brand-vision" class="top-banner__btn">
+      BODAM STUDIO — <strong>숲을 보듬고 일상의 온기를 담다</strong>
     </a>
   </div>
 
@@ -24,10 +24,10 @@
       </button>
 
       <nav class="nav-left" aria-label="주 메뉴">
-        <a href="./index.html" class="nav-link">홈</a>
-        <a href="./index.html#new-best" class="nav-link">전체 상품</a>
-        <a href="./detail.html" class="nav-link">보보 랜턴 상세</a>
+        <a href="#brand-story" class="nav-link">브랜드 철학</a>
+        <a href="#brand-vision" class="nav-link">브랜드 비전</a>
         <a href="#brand-concept" class="nav-link">브랜드 콘셉트</a>
+        <a href="#brand-palette" class="nav-link">소재와 색감</a>
       </nav>
 
       <a href="./index.html" class="brand-logo" aria-label="BODAM 홈으로">
@@ -51,162 +51,203 @@
     </div>
 
     <div class="mobile-nav" id="brandMobileNav" hidden>
-      <a href="./index.html" class="mobile-nav__link">홈으로</a>
-      <a href="./index.html#new-best" class="mobile-nav__link">전체 상품</a>
-      <a href="./detail.html" class="mobile-nav__link">보보 랜턴 상세</a>
+      <a href="#brand-story" class="mobile-nav__link">브랜드 철학</a>
       <a href="#brand-vision" class="mobile-nav__link">브랜드 비전</a>
       <a href="#brand-concept" class="mobile-nav__link">브랜드 콘셉트</a>
+      <a href="#brand-palette" class="mobile-nav__link">소재와 색감</a>
+      <a href="./index.html" class="mobile-nav__link">홈으로</a>
     </div>
   </header>
 
   <main class="brand-main">
-    <!-- Hero Brand Intro -->
-    <section class="brand-hero" aria-label="보담 브랜드 인사">
+    <!-- Hero Brand Manifesto -->
+    <section class="brand-hero" id="brand-story" aria-label="보담 브랜드 스토리">
       <div class="container brand-hero__grid">
         <div class="brand-hero__copy">
-          <span class="detail-section-eyebrow">ABOUT BODAM STUDIO</span>
-          <h1 class="brand-hero__title">숲에서 온 작은 친구들이<br />당신의 나무 공간을 채웁니다</h1>
+          <span class="detail-section-eyebrow">BRAND STORY · BODAM STUDIO</span>
+          <h1 class="brand-hero__title">숲에서 들려오는 조용한 위로,<br />우드 공간에 머무는 작은 생명들</h1>
           <p class="brand-hero__desc">
-            보담(BODAM)은 '보듬고 담다'라는 뜻에서 출발한 홈 리빙 오브제 스튜디오입니다.
-            깊은 숲속에서 살아가는 부엉이, 코알라, 고슴도치, 병아리, 토끼와 자연의 열매들을 모티브로,
-            따뜻한 원목 인테리어와 자연스럽게 어우러지는 생활 오브제를 만듭니다.
+            보담(BODAM)은 우리말 <strong>'보듬다'</strong>와 <strong>'담다'</strong>에서 시작된 홈 리빙 디자인 스튜디오입니다.
+            차가운 금속과 유광 플라스틱으로 가득한 생활 가전의 풍경 속에서, 우리는 문득 나무 테이블과 린넨 커튼 곁에
+            말없이 놓여 있는 것만으로도 마음이 놓이는 사물을 떠올렸습니다.
+          </p>
+          <p class="brand-hero__desc">
+            깊은 숲속 나뭇가지와 흙, 이끼 곁에서 저마다의 속도로 살아가는 동물들에게서 영감을 얻어,
+            당신의 우드 인테리어 속에 마치 원래 그 자리에 있었던 것처럼 자연스럽게 스며드는 삶의 동반자를 설계합니다.
           </p>
           <div class="brand-hero__actions">
-            <a href="./index.html#new-best" class="btn-primary">오브제 컬렉션 보기</a>
-            <a href="./detail.html" class="btn-secondary">시그니처 보보 랜턴 보기</a>
+            <a href="#brand-vision" class="btn-primary">브랜드 비전 읽기</a>
+            <a href="#brand-concept" class="btn-secondary">브랜드 콘셉트 보기</a>
           </div>
         </div>
         <div class="brand-hero__visual">
-          <img src="./assets/cards/card-owl.jpg?v=2" alt="원목 협탁 위에 놓인 보담 보보 랜턴" />
+          <img src="./assets/detail/bobo-lifestyle.jpg" alt="따뜻한 니트와 원목 책상 위에 놓인 보담 숲 감성 무드 연출" />
         </div>
       </div>
     </section>
 
-    <!-- 01. Brand Vision -->
+    <!-- 01. Brand Manifesto Quote & Philosophy Essay -->
+    <section class="detail-section-band" aria-label="브랜드 철학">
+      <div class="container">
+        <div class="brand-essay-box">
+          <div class="brand-essay-quote">
+            <span class="detail-section-eyebrow">01 · BRAND PHILOSOPHY</span>
+            <h2>"좋은 사물은 기능을 드러내기 전에 먼저 공간의 온도를 지킵니다."</h2>
+          </div>
+          <div class="brand-essay-prose">
+            <p>
+              현대인의 침실과 책상은 하루 중 가장 오래 머무르며 마음을 내려놓는 장소이지만,
+              정작 그 자리를 채우는 스피커와 조명, 시계와 충전기들은 차가운 직선과 번쩍이는 화면을 띠고 있습니다.
+              보담은 기술이 겉으로 드러나 사람을 긴장하게 만드는 대신, <strong>부드러운 동물 형태와 천연 나무의 질감 뒤로 기술이 조용히 물러서야 한다</strong>고 믿습니다.
+            </p>
+            <p>
+              월넛 원목 협탁 위에 올렸을 때 가구와 같은 결로 호흡하고, 잠들기 전 손끝으로 펠트 털결을 쓰다듬을 때
+              긴장이 스르르 풀리는 사물. 보담의 모든 작업은 바로 그 '작은 다정함'을 공간에 심는 일에서 출발합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Brand Vision -->
     <section class="detail-section-band detail-section-band--warm" id="brand-vision" aria-label="브랜드 비전">
       <div class="container">
         <div class="detail-section-head">
-          <span class="detail-section-eyebrow">01 · BRAND VISION</span>
-          <h2>우드 인테리어에 자연스레 스며드는 숲의 온기</h2>
+          <span class="detail-section-eyebrow">02 · BRAND VISION</span>
+          <h2>우드 인테리어에 자연스레 스며드는 4가지 비전</h2>
           <p>
-            차가운 전자기기 대신 오래 바라보고 싶은 나무와 직물, 포근한 촉감의 조형 언어로
-            집 안 어디에 두어도 마음이 놓이는 공간을 제안합니다.
+            보담은 일시적인 유행을 따르기보다 오래 곁에 두고 싶은 정서적 지속 가능성을 목표로 삼습니다.
           </p>
         </div>
 
-        <div class="brand-pillar-grid">
+        <div class="brand-vision-grid">
           <article class="brand-pillar-card">
-            <span class="brand-pillar-num">VISION 01</span>
-            <h3>나무와 어우러지는 천연 소재</h3>
+            <span class="brand-pillar-num">VISION 01 · MATERIALITY</span>
+            <h3>나무와 호흡하는 정직한 물성</h3>
             <p>
-              월넛과 오크 원목의 깊은 결, 부드러운 울 펠트, 매트한 스톤웨어 세라믹, 은은한 브라스 포인트까지
-              기존 우드 가구와 이질감 없이 어우러지는 따뜻한 물성을 우선으로 설계합니다.
+              월넛과 오크가 지닌 고유의 나뭇결, 따뜻한 울 펠트의 포근한 촉감, 무광 스톤웨어 세라믹의 차분한 표면까지.
+              기존 원목 가구와 함께 놓였을 때 겉돌지 않고 하나의 풍경처럼 어우러지는 천연 소재 중심의 물성을 지향합니다.
             </p>
           </article>
 
           <article class="brand-pillar-card">
-            <span class="brand-pillar-num">VISION 02</span>
-            <h3>쓰임새가 담긴 귀여운 존재감</h3>
+            <span class="brand-pillar-num">VISION 02 · SILENT TECHNOLOGY</span>
+            <h3>기능을 숨긴 채 빛나는 다정한 조형</h3>
             <p>
-              장식에만 머물지 않고 블루투스 스피커, ±35° 눈빛 각도 무드등, 아로마 디퓨저, 무소음 시계,
-              무선 충전 트레이 등 매일 손이 가는 실용적 기능 안에 숲속 동물의 표정을 담았습니다.
+              불빛이 나오고 소리가 울리며 시간을 건네는 일상의 도구들이 기계처럼 보이지 않기를 바랍니다.
+              스위치와 스피커 홀, 센서와 배터리는 조형 안에 정갈하게 숨기고, 눈을 마주하는 순간 미소가 피어나는 표정만을 남깁니다.
             </p>
           </article>
 
           <article class="brand-pillar-card">
-            <span class="brand-pillar-num">VISION 03</span>
+            <span class="brand-pillar-num">VISION 03 · EVENING RHYTHM</span>
             <h3>하루의 속도를 낮추는 빛과 소리</h3>
             <p>
-              2700K 전구색의 눈부심 없는 온기와 포근한 사운드가 바쁜 하루 끝 침실과 서재를
-              고요한 숲속 오두막처럼 아늑한 휴식 공간으로 바꾸어 줍니다.
+              해 질 녘 숲속 오두막에 번지는 2700K 전구색 온기와 잠들기 전 마음을 가라앉혀 주는 잔잔한 백색소음처럼,
+              과도한 자극을 덜어내고 깊은 휴식으로 이끄는 저녁의 리듬을 디자인합니다.
+            </p>
+          </article>
+
+          <article class="brand-pillar-card">
+            <span class="brand-pillar-num">VISION 04 · TIMELESS COMPANION</span>
+            <h3>계절이 바뀌어도 곁을 지키는 존재</h3>
+            <p>
+              한 번 쓰고 버려지는 소모품이 아니라, 이사를 가고 가구의 배치가 달라져도 언제든 새 방의 협탁과 책장 위에서
+              묵묵히 분위기를 잡아주는 반려 오브제로 남는 것이 보담이 바라는 궁극적인 모습입니다.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 02. Brand Concept -->
+    <!-- 03. Brand Concept -->
     <section class="detail-section-band" id="brand-concept" aria-label="브랜드 콘셉트">
       <div class="container">
         <div class="detail-section-head">
-          <span class="detail-section-eyebrow">02 · BRAND CONCEPT</span>
+          <span class="detail-section-eyebrow">03 · BRAND CONCEPT</span>
           <h2>숲에 사는 동물들과 나무가 만드는 작은 생태계</h2>
           <p>
-            보담의 모든 제품은 각자 숲에서의 역할과 이야기를 지닌 캐릭터 오브제로 디자인됩니다.
+            보담의 디자인 언어는 '작은 숲(A Little Forest Inside Wood)'이라는 하나의 세계관 아래 전개됩니다.
           </p>
         </div>
 
-        <div class="brand-motif-grid">
-          <article class="brand-motif-card">
-            <div class="brand-motif-card__img">
-              <img src="./assets/cards/card-owl.jpg?v=2" alt="밤을 지키는 부엉이 보보 랜턴" />
-            </div>
-            <div class="brand-motif-card__body">
-              <span class="brand-motif-tag">FOREST GUARDIAN · OWL</span>
-              <h3>밤을 밝히는 부엉이, 보보 랜턴</h3>
-              <p>나무 가지처럼 아치형 월넛 손잡이를 품은 부엉이가 두 눈의 프로스트 렌즈로 2700K 온기를 비추며 밤을 지킵니다.</p>
-            </div>
-          </article>
-
-          <article class="brand-motif-card">
-            <div class="brand-motif-card__img">
-              <img src="./assets/cards/card-koala.jpg?v=2" alt="나무 위 휴식 코알라 스피커" />
-            </div>
-            <div class="brand-motif-card__body">
-              <span class="brand-motif-tag">WARM ACOUSTIC · KOALA</span>
-              <h3>포근한 울 펠트, 코지 코알라</h3>
-              <p>보송한 코코아 브라운 펠트 털과 원목 사운드 베이스가 만나 거실과 침실을 포근한 음악으로 채웁니다.</p>
+        <div class="brand-concept-list">
+          <article class="brand-concept-card">
+            <div class="brand-concept-card__num">01</div>
+            <div class="brand-concept-card__content">
+              <span class="brand-motif-tag">MOTIF · FOREST CREATURES</span>
+              <h3>숲속 동물들의 성정을 닮은 표정과 실루엣</h3>
+              <p>
+                밤을 지키는 고요한 부엉이의 눈빛, 나무 위에서 느긋이 쉬는 코알라의 포근한 둥근 어깨,
+                책장 사이를 든든하게 막아서는 고슴도치의 겹겹이 쌓인 가시, 도토리를 닮은 단단한 곡선까지.
+                보담은 과장된 장식 대신 동물이 숲에서 보여주는 자연스러운 태도와 둥근 비례를 단순하고 담백하게 해석합니다.
+              </p>
             </div>
           </article>
 
-          <article class="brand-motif-card">
-            <div class="brand-motif-card__img">
-              <img src="./assets/cards/card-hedgehog.jpg?v=2" alt="서재를 지키는 고슴도치 북엔드" />
+          <article class="brand-concept-card">
+            <div class="brand-concept-card__num">02</div>
+            <div class="brand-concept-card__content">
+              <span class="brand-motif-tag">HARMONY · WOOD INTERIOR FIT</span>
+              <h3>원목 인테리어의 결을 해치지 않는 색감과 비례</h3>
+              <p>
+                한국과 북유럽 주거 공간에서 가장 사랑받는 월넛·오크·화이트 오크 가구 톤을 기준으로
+                코코아 브라운, 크림 아이보리, 스노우 화이트, 버터 옐로우, 매트 브라스의 5가지 절제된 색채 스펙트럼을 구축했습니다.
+                어떤 원목 가구 위에 두어도 본래 그 공간의 일부였던 것처럼 자연스럽게 녹아듭니다.
+              </p>
             </div>
-            <div class="brand-motif-card__body">
-              <span class="brand-motif-tag">STUDY COMPANION · HEDGEHOG</span>
-              <h3>책상을 지키는 숲속 친구들</h3>
-              <p>층층이 펠트 가시를 세운 고슴도치 북엔드, 도토리 디퓨저, 버섯 수납함이 서재와 협탁 위에 자연스러운 숲 풍경을 더합니다.</p>
+          </article>
+
+          <article class="brand-concept-card">
+            <div class="brand-concept-card__num">03</div>
+            <div class="brand-concept-card__content">
+              <span class="brand-motif-tag">EXPERIENCE · MULTI-SENSORY WARMTH</span>
+              <h3>시각·촉각·청각이 한데 이어지는 휴식의 경험</h3>
+              <p>
+                손에 닿는 부드러운 펠트와 매끈한 나무 손잡이의 촉감, 눈부심 없이 아래로 스며드는 간접 조명,
+                그리고 부르면 다정히 대답하며 잠들기 전 백색소음을 들려주는 나무 밑둥의 울림까지.
+                보담은 단순한 물건이 아니라 하루를 마무리하는 작은 의식(Ritual)을 설계합니다.
+              </p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 03. Palette & Material Philosophy -->
-    <section class="detail-section-band detail-section-band--warm" aria-label="컬러 및 소재 팔레트">
+    <!-- 04. Palette & Material Philosophy -->
+    <section class="detail-section-band detail-section-band--warm" id="brand-palette" aria-label="컬러 및 소재 팔레트">
       <div class="container">
         <div class="detail-section-head">
-          <span class="detail-section-eyebrow">COLOR &amp; MATERIAL PALETTE</span>
-          <h2>우드 인테리어를 완성하는 3가지 톤</h2>
+          <span class="detail-section-eyebrow">04 · COLOR &amp; MATERIAL LANGUAGE</span>
+          <h2>보담의 숲을 이루는 3가지 기준</h2>
         </div>
 
         <div class="brand-palette-grid">
           <div class="brand-palette-item">
             <span class="brand-swatch brand-swatch--walnut"></span>
             <div>
-              <strong>Walnut &amp; Oak Wood</strong>
-              <p>따뜻한 호두나무·참나무 결이 전하는 묵직한 안정감</p>
+              <strong>Walnut &amp; Bark Wood</strong>
+              <p>호두나무 아치와 나이테 나무 밑둥이 주는 묵직한 대지의 안정감</p>
             </div>
           </div>
           <div class="brand-palette-item">
             <span class="brand-swatch brand-swatch--amber"></span>
             <div>
-              <strong>Cozy Butter &amp; 2700K Glow</strong>
-              <p>해 질 녘 숲속 햇살처럼 포근한 웜 옐로우 포인트</p>
+              <strong>2700K Glow &amp; Daylight</strong>
+              <p>해 질 녘의 노란 온기와 낮 햇살 같은 맑은 화이트 빛의 균형</p>
             </div>
           </div>
           <div class="brand-palette-item">
             <span class="brand-swatch brand-swatch--cream"></span>
             <div>
-              <strong>Wool Felt &amp; Cream Ceramic</strong>
-              <p>손끝에 닿는 부드러운 패브릭과 매트한 세라믹의 조화</p>
+              <strong>Brown &amp; Snow Felt</strong>
+              <p>부드럽게 감싸 안아주는 코코아 브라운과 스노우 화이트 울 펠트</p>
             </div>
           </div>
         </div>
 
         <div class="brand-bottom-cta">
-          <a href="./index.html#new-best" class="btn-primary">보담 전체 오브제 보러가기</a>
+          <a href="./index.html" class="btn-secondary">BODAM 홈으로 돌아가기</a>
         </div>
       </div>
     </section>
@@ -226,13 +267,13 @@
       </div>
       <div class="footer-links">
         <div class="footer-col">
-          <a href="./index.html">홈으로</a>
-          <a href="./index.html#new-best">전체 상품 보기</a>
-          <a href="./detail.html">보보 랜턴 상세페이지</a>
-        </div>
-        <div class="footer-col">
+          <a href="#brand-story">브랜드 철학</a>
           <a href="#brand-vision">브랜드 비전</a>
           <a href="#brand-concept">브랜드 콘셉트</a>
+        </div>
+        <div class="footer-col">
+          <a href="./index.html">BODAM 홈</a>
+          <a href="./index.html#new-best">오브제 아카이브</a>
         </div>
         <div class="footer-cs">
           <div class="footer-cs__tel">1588-0808</div>
