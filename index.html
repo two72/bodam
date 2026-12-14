@@ -334,8 +334,7 @@
                 <path d="M9 7a3 3 0 0 1 6 0"/>
               </svg>
             </button>
-            <button type="button" class="btn-experience btn-experience--3d" id="modal3dStudioBtn" hidden>3D 보기</button>
-            <button type="button" class="btn-experience btn-experience--ar" id="modalArExpBtn" hidden>AR 보기</button>
+            <button type="button" class="btn-experience btn-experience--ar" id="modal3dArBtn" hidden>3D/AR 보기</button>
             <a href="./detail.html" class="btn-secondary" id="modalDetailBtn" hidden>상세페이지 바로가기</a>
           </div>
         </div>
@@ -377,23 +376,33 @@
     </div>
   </div>
 
-  <!-- Bobo Lantern 3D View Modal (Eye-Light & Angle Simulator) -->
-  <div class="bobo-exp-backdrop" id="bobo3dModal" hidden>
-    <div class="bobo-exp-shell bobo-exp-shell--studio" role="dialog" aria-modal="true" aria-labelledby="bobo3dTitle">
+  <!-- Bobo Lantern Unified 3D / AR Modal -->
+  <div class="bobo-exp-backdrop" id="boboExpModal" hidden>
+    <div class="bobo-exp-shell bobo-exp-shell--studio" role="dialog" aria-modal="true" aria-labelledby="boboExpTitle">
       <header class="bobo-exp-head">
         <div class="bobo-exp-head__title">
-          <span class="bobo-exp-eyebrow">SPHERICAL EYE &amp; EYELID MECHANISM</span>
-          <h2 id="bobo3dTitle">보보 랜턴 3D 보기</h2>
+          <span class="bobo-exp-eyebrow">BOBO LANTERN · 3D &amp; AR EXPERIENCE</span>
+          <h2 id="boboExpTitle">보보 랜턴 3D / AR 보기</h2>
         </div>
         <div class="bobo-exp-head__actions">
-          <button type="button" class="bobo-exp-switch-btn" id="studioToArBtn">AR 보기</button>
-          <button type="button" class="bobo-exp-close" id="bobo3dCloseBtn" aria-label="3D 보기 닫기">&times;</button>
+          <button type="button" class="bobo-exp-close" id="boboExpCloseBtn" aria-label="3D/AR 보기 닫기">&times;</button>
         </div>
       </header>
 
-      <div class="bobo-sim-modal-body">
+      <!-- Top 2 Tabs: 3D / AR -->
+      <div class="bobo-main-tabs" role="tablist" aria-label="체험 모드 선택">
+        <button type="button" class="bobo-main-tab is-active" id="expTab3d" data-exp-tab="3d" role="tab" aria-selected="true">
+          3D
+        </button>
+        <button type="button" class="bobo-main-tab" id="expTabAr" data-exp-tab="ar" role="tab" aria-selected="false">
+          AR
+        </button>
+      </div>
+
+      <!-- Tab 1: 3D (Drag-to-Rotate 360° + Eye-Light & Angle Simulator) -->
+      <div class="bobo-exp-tab-pane bobo-sim-modal-body" id="expPane3d" role="tabpanel" aria-labelledby="expTab3d">
         <div class="experience-card" data-sim-root="modal">
-          <div class="experience-visual" data-sim-stage data-level="2" data-view="side">
+          <div class="experience-visual" data-sim-stage data-sim-drag data-level="2" data-view="side">
             <div class="room-wash" data-sim-wash></div>
 
             <div class="eye-mech-hud" aria-label="구형 눈꺼풀 구조 단면">
@@ -402,16 +411,18 @@
               <div class="eye-mech-hud__caption" data-sim-hud-caption>눈꺼풀 틸트 +15°</div>
             </div>
 
-            <div class="owl-stage-box">
-              <img src="./assets/owl-side.png" alt="보보 랜턴 블루투스 무선 스피커 시뮬레이터" data-sim-img />
-              <div class="owl-light-layer" data-sim-layer aria-hidden="true"></div>
+            <div class="owl-spin3d" data-sim-spin3d>
+              <div class="owl-flip" data-sim-flip>
+                <div class="owl-stage-box">
+                  <img src="./assets/owl-side.png" alt="보보 랜턴 블루투스 무선 스피커 시뮬레이터" data-sim-img draggable="false" />
+                  <div class="owl-light-layer" data-sim-layer aria-hidden="true"></div>
+                </div>
+              </div>
             </div>
 
-            <div class="experience-view-pills">
-              <button type="button" class="view-pill is-active" data-view="side">측면 (각도 확인)</button>
-              <button type="button" class="view-pill" data-view="semi">반측면</button>
-              <button type="button" class="view-pill" data-view="front">정면</button>
-              <button type="button" class="view-pill" data-view="back">후면</button>
+            <div class="sim-drag-pill" data-sim-drag-pill>
+              <span>↔ 좌우 드래그로 360° 회전</span>
+              <strong data-sim-rot-label>270° · 좌측 측면</strong>
             </div>
           </div>
 
@@ -419,8 +430,8 @@
             <span class="eyebrow">SPHERICAL EYE &amp; EYELID MECHANISM</span>
             <h2 class="experience-title">구형 눈과 눈꺼풀로<br />빛의 각도를 조절하세요</h2>
             <p class="experience-desc">
-              보보 랜턴 블루투스 무선 스피커는 소켓 안쪽의 <strong>입체 구형 프로스트 렌즈</strong>와 그 위를 감싸는 <strong>가동형 눈꺼풀(셔터 후드)</strong>이 함께 회전하며 빛 방향을 제어합니다.
-              위·정면·아래로 각도를 조절하면 눈꺼풀이 시야를 가려 눈부심을 막고 원하는 곳만 정확히 비춰줍니다.
+              보보 랜턴을 <strong>마우스로 누른 채 좌우로 드래그</strong>하면 360° 각도를 자유롭게 돌려볼 수 있습니다.
+              소켓 안쪽의 <strong>입체 구형 프로스트 렌즈</strong>와 <strong>가동형 눈꺼풀</strong>이 함께 회전하며 빛 방향을 제어합니다.
             </p>
 
             <div class="dimming-panel">
@@ -473,123 +484,110 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Bobo Lantern AR EXPERIENCE Modal -->
-  <div class="bobo-exp-backdrop" id="boboArModal" hidden>
-    <div class="bobo-exp-shell bobo-exp-shell--ar" role="dialog" aria-modal="true" aria-labelledby="boboArTitle">
-      <header class="bobo-exp-head">
-        <div class="bobo-exp-head__title">
-          <span class="bobo-exp-eyebrow">AR EXPERIENCE · REAL SPACE</span>
-          <h2 id="boboArTitle">보보 랜턴 AR 실제 공간 배치</h2>
+      <!-- Tab 2: AR (Native AR + Web Camera Live Placement) -->
+      <div class="bobo-exp-tab-pane bobo-exp-tab-pane--ar" id="expPaneAr" role="tabpanel" aria-labelledby="expTabAr" hidden>
+        <div class="bobo-ar-tabs" role="tablist" aria-label="AR 체험 방식 선택">
+          <button type="button" class="bobo-ar-tab is-active" id="arTabNative" data-ar-mode="native" role="tab" aria-selected="true">
+            스마트폰 네이티브 AR (WebXR · Android · iOS)
+          </button>
+          <button type="button" class="bobo-ar-tab" id="arTabCamera" data-ar-mode="camera" role="tab" aria-selected="false">
+            웹 카메라 실시간 공간 배치
+          </button>
         </div>
-        <div class="bobo-exp-head__actions">
-          <button type="button" class="bobo-exp-switch-btn" id="arToStudioBtn">3D STUDIO</button>
-          <button type="button" class="bobo-exp-close" id="boboArCloseBtn" aria-label="AR 체험 닫기">&times;</button>
-        </div>
-      </header>
 
-      <div class="bobo-ar-tabs" role="tablist" aria-label="AR 체험 방식 선택">
-        <button type="button" class="bobo-ar-tab is-active" id="arTabNative" data-ar-mode="native" role="tab" aria-selected="true">
-          스마트폰 네이티브 AR (WebXR · Android · iOS)
-        </button>
-        <button type="button" class="bobo-ar-tab" id="arTabCamera" data-ar-mode="camera" role="tab" aria-selected="false">
-          웹 카메라 실시간 공간 배치
-        </button>
-      </div>
+        <!-- Mode 1: Google Model Viewer (WebXR + Android Scene Viewer + iOS AR Quick Look) -->
+        <div class="bobo-ar-pane" id="boboArNativePane">
+          <div class="bobo-ar-stage-wrap">
+            <model-viewer
+              id="boboModelViewer"
+              class="bobo-model-viewer"
+              src="./assets/models/bobo-lantern.glb?v=2"
+              alt="보보 랜턴 블루투스 무선 스피커 3D 모델"
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              ar-scale="auto"
+              ar-placement="floor"
+              camera-controls
+              touch-action="pan-y"
+              shadow-intensity="1.05"
+              shadow-softness="0.85"
+              exposure="1.05"
+              environment-image="neutral"
+              interaction-prompt="auto"
+              camera-orbit="0deg 78deg 105%"
+            >
+              <button slot="ar-button" class="bobo-mv-ar-btn" id="boboMvArBtn">
+                📷 실제 공간에 AR로 배치하기
+              </button>
+            </model-viewer>
 
-      <!-- Mode 1: Google Model Viewer (WebXR + Android Scene Viewer + iOS AR Quick Look) -->
-      <div class="bobo-ar-pane" id="boboArNativePane">
-        <div class="bobo-ar-stage-wrap">
-          <model-viewer
-            id="boboModelViewer"
-            class="bobo-model-viewer"
-            src="./assets/models/bobo-lantern.glb?v=2"
-            alt="보보 랜턴 블루투스 무선 스피커 3D 모델"
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-            ar-scale="auto"
-            ar-placement="floor"
-            camera-controls
-            touch-action="pan-y"
-            shadow-intensity="1.05"
-            shadow-softness="0.85"
-            exposure="1.05"
-            environment-image="neutral"
-            interaction-prompt="auto"
-            camera-orbit="0deg 78deg 105%"
-          >
-            <button slot="ar-button" class="bobo-mv-ar-btn" id="boboMvArBtn">
-              📷 실제 공간에 AR로 배치하기
-            </button>
-          </model-viewer>
+            <div class="bobo-ar-env-banner" id="boboArEnvBanner">
+              <strong id="boboArEnvTitle">기기 AR 지원 상태 확인 중...</strong>
+              <p id="boboArEnvDesc"></p>
+            </div>
+          </div>
 
-          <div class="bobo-ar-env-banner" id="boboArEnvBanner">
-            <strong id="boboArEnvTitle">기기 AR 지원 상태 확인 중...</strong>
-            <p id="boboArEnvDesc"></p>
+          <div class="bobo-ar-guide-row">
+            <div class="bobo-ar-step"><span>01</span><strong>AR 버튼 탭</strong><p>Android는 Scene Viewer / WebXR, iPhone은 AR Quick Look이 자동 실행됩니다.</p></div>
+            <div class="bobo-ar-step"><span>02</span><strong>바닥·책상 인식</strong><p>카메라를 천천히 움직여 배치할 바닥이나 책상 평면을 인식합니다.</p></div>
+            <div class="bobo-ar-step"><span>03</span><strong>터치 배치 &amp; 조작</strong><p>화면 터치로 배치한 뒤 드래그(이동), 두 손가락(회전·크기)으로 조절하세요.</p></div>
+          </div>
+
+          <div class="bobo-ar-footer-actions">
+            <button type="button" class="bobo-cta-btn" id="arTriggerNativeBtn">📷 네이티브 AR 실행하기</button>
+            <button type="button" class="bobo-outline-btn" id="arSwitchCameraBtn">웹 카메라 실시간 배치 열기</button>
+            <button type="button" class="bobo-outline-btn" id="arFallbackStudioBtn">3D 탭에서 보기</button>
           </div>
         </div>
 
-        <div class="bobo-ar-guide-row">
-          <div class="bobo-ar-step"><span>01</span><strong>AR 버튼 탭</strong><p>Android는 Scene Viewer / WebXR, iPhone은 AR Quick Look이 자동 실행됩니다.</p></div>
-          <div class="bobo-ar-step"><span>02</span><strong>바닥·책상 인식</strong><p>카메라를 천천히 움직여 배치할 바닥이나 책상 평면을 인식합니다.</p></div>
-          <div class="bobo-ar-step"><span>03</span><strong>터치 배치 &amp; 조작</strong><p>화면 터치로 배치한 뒤 드래그(이동), 두 손가락(회전·크기)으로 조절하세요.</p></div>
-        </div>
+        <!-- Mode 2: Web Camera Live Placement (getUserMedia + Three.js Overlay) -->
+        <div class="bobo-ar-pane" id="boboArCameraPane" hidden>
+          <div class="bobo-cam-ar-stage" id="boboCamArStage">
+            <video id="boboCamVideo" class="bobo-cam-video" playsinline autoplay muted></video>
+            <div id="boboCamWebglWrap" class="bobo-cam-webgl"></div>
 
-        <div class="bobo-ar-footer-actions">
-          <button type="button" class="bobo-cta-btn" id="arTriggerNativeBtn">📷 네이티브 AR 실행하기</button>
-          <button type="button" class="bobo-outline-btn" id="arSwitchCameraBtn">웹 카메라 실시간 배치 열기</button>
-          <button type="button" class="bobo-outline-btn" id="arFallbackStudioBtn">3D STUDIO로 보기</button>
-        </div>
-      </div>
+            <!-- Surface Recognition Reticle before placement -->
+            <div class="bobo-cam-reticle" id="boboCamReticle" hidden>
+              <div class="bobo-cam-reticle__ring"></div>
+              <span>바닥이나 책상을 비춘 뒤 화면을 터치해 배치하세요</span>
+            </div>
 
-      <!-- Mode 2: Web Camera Live Placement (getUserMedia + Three.js Overlay) -->
-      <div class="bobo-ar-pane" id="boboArCameraPane" hidden>
-        <div class="bobo-cam-ar-stage" id="boboCamArStage">
-          <video id="boboCamVideo" class="bobo-cam-video" playsinline autoplay muted></video>
-          <div id="boboCamWebglWrap" class="bobo-cam-webgl"></div>
+            <!-- Status HUD -->
+            <div class="bobo-cam-hud" id="boboCamHud">
+              <span id="boboCamStatusText">카메라 접근 권한을 요청합니다...</span>
+            </div>
 
-          <!-- Surface Recognition Reticle before placement -->
-          <div class="bobo-cam-reticle" id="boboCamReticle" hidden>
-            <div class="bobo-cam-reticle__ring"></div>
-            <span>바닥이나 책상을 비춘 뒤 화면을 터치해 배치하세요</span>
-          </div>
-
-          <!-- Status HUD -->
-          <div class="bobo-cam-hud" id="boboCamHud">
-            <span id="boboCamStatusText">카메라 접근 권한을 요청합니다...</span>
-          </div>
-
-          <!-- Camera Permission / Unsupported Fallback Screen -->
-          <div class="bobo-cam-fallback" id="boboCamFallback" hidden>
-            <div class="bobo-cam-fallback__card">
-              <span class="bobo-ctrl-tag">CAMERA ACCESS</span>
-              <h3 id="boboCamFallbackTitle">카메라를 사용할 수 없습니다</h3>
-              <p id="boboCamFallbackDesc">카메라 권한이 거부되었거나 현재 기기/브라우저(비-HTTPS 환경 등)에서 카메라 접근을 지원하지 않습니다.</p>
-              <div class="bobo-cam-fallback__actions">
-                <button type="button" class="bobo-cta-btn" id="boboCamRetryBtn">카메라 권한 다시 요청</button>
-                <button type="button" class="bobo-outline-btn" id="boboCamToStudioBtn">3D STUDIO에서 체험하기</button>
+            <!-- Camera Permission / Unsupported Fallback Screen -->
+            <div class="bobo-cam-fallback" id="boboCamFallback" hidden>
+              <div class="bobo-cam-fallback__card">
+                <span class="bobo-ctrl-tag">CAMERA ACCESS</span>
+                <h3 id="boboCamFallbackTitle">카메라를 사용할 수 없습니다</h3>
+                <p id="boboCamFallbackDesc">카메라 권한이 거부되었거나 현재 기기/브라우저(비-HTTPS 환경 등)에서 카메라 접근을 지원하지 않습니다.</p>
+                <div class="bobo-cam-fallback__actions">
+                  <button type="button" class="bobo-cta-btn" id="boboCamRetryBtn">카메라 권한 다시 요청</button>
+                  <button type="button" class="bobo-outline-btn" id="boboCamToStudioBtn">3D 탭에서 체험하기</button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Live Camera AR Controls -->
-        <div class="bobo-cam-controls" id="boboCamControls">
-          <div class="bobo-cam-ctrl-group">
-            <label for="arCamRotSlider">제품 회전 <strong id="arCamRotVal">0°</strong></label>
-            <input type="range" id="arCamRotSlider" class="bobo-range" min="-180" max="180" step="1" value="0" />
-          </div>
-          <div class="bobo-cam-ctrl-group">
-            <label for="arCamScaleSlider">제품 크기 <strong id="arCamScaleVal">100%</strong></label>
-            <input type="range" id="arCamScaleSlider" class="bobo-range" min="50" max="160" step="1" value="100" />
-          </div>
-          <div class="bobo-cam-btn-row">
-            <button type="button" class="bobo-pill-btn is-active" id="arCamBodyLightBtn">💡 몸통 무드등</button>
-            <button type="button" class="bobo-pill-btn is-active" id="arCamEyeLightBtn">🔦 눈 손전등</button>
-            <button type="button" class="bobo-pill-btn" id="arCamRemoveBtn">제품 제거</button>
-            <button type="button" class="bobo-pill-btn" id="arCamResetBtn">위치 초기화</button>
+          <!-- Live Camera AR Controls -->
+          <div class="bobo-cam-controls" id="boboCamControls">
+            <div class="bobo-cam-ctrl-group">
+              <label for="arCamRotSlider">제품 회전 <strong id="arCamRotVal">0°</strong></label>
+              <input type="range" id="arCamRotSlider" class="bobo-range" min="-180" max="180" step="1" value="0" />
+            </div>
+            <div class="bobo-cam-ctrl-group">
+              <label for="arCamScaleSlider">제품 크기 <strong id="arCamScaleVal">100%</strong></label>
+              <input type="range" id="arCamScaleSlider" class="bobo-range" min="50" max="160" step="1" value="100" />
+            </div>
+            <div class="bobo-cam-btn-row">
+              <button type="button" class="bobo-pill-btn is-active" id="arCamBodyLightBtn">💡 몸통 무드등</button>
+              <button type="button" class="bobo-pill-btn is-active" id="arCamEyeLightBtn">🔦 눈 손전등</button>
+              <button type="button" class="bobo-pill-btn" id="arCamRemoveBtn">제품 제거</button>
+              <button type="button" class="bobo-pill-btn" id="arCamResetBtn">위치 초기화</button>
+            </div>
           </div>
         </div>
       </div>

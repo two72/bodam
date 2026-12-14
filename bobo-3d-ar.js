@@ -547,29 +547,72 @@ function syncStudioControlsUI() {
   if (studioCtx) studioCtx.syncAll();
 }
 
-function open3dStudio() {
-  const productModal = $("#productModal");
-  if (productModal) productModal.hidden = true;
-  closeArExperience();
+const expModalState = {
+  open: false,
+  tab: "3d"
+};
 
-  const modal = $("#bobo3dModal");
-  if (!modal) return;
-  modal.hidden = false;
-  studioState.open = true;
-  document.body.style.overflow = "hidden";
+function setExpTab(tab) {
+  const nextTab = tab === "ar" ? "ar" : "3d";
+  expModalState.tab = nextTab;
 
-  if (typeof window.syncBoboSimulators === "function") {
-    window.syncBoboSimulators();
+  const tab3d = $("#expTab3d");
+  const tabAr = $("#expTabAr");
+  const pane3d = $("#expPane3d");
+  const paneAr = $("#expPaneAr");
+
+  if (tab3d) {
+    tab3d.classList.toggle("is-active", nextTab === "3d");
+    tab3d.setAttribute("aria-selected", nextTab === "3d" ? "true" : "false");
+  }
+  if (tabAr) {
+    tabAr.classList.toggle("is-active", nextTab === "ar");
+    tabAr.setAttribute("aria-selected", nextTab === "ar" ? "true" : "false");
+  }
+  if (pane3d) pane3d.hidden = nextTab !== "3d";
+  if (paneAr) paneAr.hidden = nextTab !== "ar";
+
+  if (nextTab === "3d") {
+    stopCameraStream();
+    if (typeof window.syncBoboSimulators === "function") {
+      window.syncBoboSimulators();
+    }
+  } else {
+    setArMode(arExpState.mode || "native");
   }
 }
 
-function close3dStudio() {
-  const modal = $("#bobo3dModal");
+function openExperienceModal(initialTab = "3d", initialArMode = "native") {
+  const productModal = $("#productModal");
+  if (productModal) productModal.hidden = true;
+
+  const modal = $("#boboExpModal");
+  if (!modal) return;
+  modal.hidden = false;
+  expModalState.open = true;
+  studioState.open = true;
+  arExpState.mode = initialArMode;
+  document.body.style.overflow = "hidden";
+
+  setExpTab(initialTab);
+}
+
+function closeExperienceModal() {
+  stopCameraStream();
+  const modal = $("#boboExpModal");
   if (modal) modal.hidden = true;
+  expModalState.open = false;
   studioState.open = false;
-  if ($("#boboArModal")?.hidden) {
-    document.body.style.overflow = "";
-  }
+  arExpState.open = false;
+  document.body.style.overflow = "";
+}
+
+function open3dStudio() {
+  openExperienceModal("3d");
+}
+
+function close3dStudio() {
+  closeExperienceModal();
 }
 
 // ============================================================
@@ -953,27 +996,11 @@ function setArMode(mode) {
 }
 
 function openArExperience(initialMode = "native") {
-  const productModal = $("#productModal");
-  if (productModal) productModal.hidden = true;
-  close3dStudio();
-
-  const modal = $("#boboArModal");
-  if (!modal) return;
-  modal.hidden = false;
-  arExpState.open = true;
-  document.body.style.overflow = "hidden";
-
-  setArMode(initialMode);
+  openExperienceModal("ar", initialMode);
 }
 
 function closeArExperience() {
-  stopCameraStream();
-  const modal = $("#boboArModal");
-  if (modal) modal.hidden = true;
-  arExpState.open = false;
-  if ($("#bobo3dModal")?.hidden) {
-    document.body.style.overflow = "";
-  }
+  closeExperienceModal();
 }
 
 // ============================================================
@@ -981,14 +1008,13 @@ function closeArExperience() {
 // ============================================================
 function bindEvents() {
   // Open triggers (Product Modal + Top Navigation)
-  $("#modal3dStudioBtn")?.addEventListener("click", () => open3dStudio());
-  $("#modalArExpBtn")?.addEventListener("click", () => openArExperience("native"));
+  $("#modal3dArBtn")?.addEventListener("click", () => openExperienceModal("3d"));
 
   $$("[data-open-3d-studio]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const mobileNav = $("#mobileNav");
       if (mobileNav) mobileNav.hidden = true;
-      open3dStudio();
+      openExperienceModal("3d");
     });
   });
 
@@ -996,17 +1022,18 @@ function bindEvents() {
     btn.addEventListener("click", () => {
       const mobileNav = $("#mobileNav");
       if (mobileNav) mobileNav.hidden = true;
-      openArExperience("native");
+      openExperienceModal("ar", "native");
     });
   });
 
-  // 3D STUDIO Close & Switch
-  $("#bobo3dCloseBtn")?.addEventListener("click", close3dStudio);
-  $("#bobo3dModal")?.addEventListener("click", (e) => {
-    if (e.target === $("#bobo3dModal")) close3dStudio();
+  // Unified Modal Close & 3D / AR Tabs
+  $("#boboExpCloseBtn")?.addEventListener("click", closeExperienceModal);
+  $("#boboExpModal")?.addEventListener("click", (e) => {
+    if (e.target === $("#boboExpModal")) closeExperienceModal();
   });
-  $("#studioToArBtn")?.addEventListener("click", () => openArExperience("native"));
-  $("#studioLaunchArBtn")?.addEventListener("click", () => openArExperience("native"));
+  $$("[data-exp-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => setExpTab(btn.dataset.expTab));
+  });
 
   // 3D STUDIO Ambience & Camera Presets
   $$("[data-studio-env]").forEach((btn) => {
@@ -1076,14 +1103,9 @@ function bindEvents() {
     });
   });
 
-  // AR EXPERIENCE Close & Tabs
-  $("#boboArCloseBtn")?.addEventListener("click", closeArExperience);
-  $("#boboArModal")?.addEventListener("click", (e) => {
-    if (e.target === $("#boboArModal")) closeArExperience();
-  });
-  $("#arToStudioBtn")?.addEventListener("click", open3dStudio);
-  $("#arFallbackStudioBtn")?.addEventListener("click", open3dStudio);
-  $("#boboCamToStudioBtn")?.addEventListener("click", open3dStudio);
+  // AR EXPERIENCE Switch & Tabs
+  $("#arFallbackStudioBtn")?.addEventListener("click", () => setExpTab("3d"));
+  $("#boboCamToStudioBtn")?.addEventListener("click", () => setExpTab("3d"));
 
   $$("[data-ar-mode]").forEach((btn) => {
     btn.addEventListener("click", () => setArMode(btn.dataset.arMode));
@@ -1198,11 +1220,10 @@ function bindEvents() {
     if (statusEl) statusEl.textContent = "위치 · 회전 · 크기를 초기화했습니다";
   });
 
-  // Escape key closes either experience modal
+  // Escape key closes experience modal
   window.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (studioState.open) close3dStudio();
-    if (arExpState.open) closeArExperience();
+    if (expModalState.open) closeExperienceModal();
   });
 }
 

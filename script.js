@@ -517,6 +517,7 @@
     heroLit: true,
     heroAngle: 15,
     simView: "side",
+    simRotY: 270,
     simLevel: 2,
     simAngle: 15,
     filter: "all",
@@ -1302,27 +1303,33 @@
     const img = $("[data-sim-img]", root);
     const wash = $("[data-sim-wash]", root);
     const layer = $("[data-sim-layer]", root);
+    const spin3d = $("[data-sim-spin3d]", root);
+    const flip = $("[data-sim-flip]", root);
+    const rotLabel = $("[data-sim-rot-label]", root);
     const readout = $("[data-sim-angle-readout]", root);
     const slider = $("[data-sim-angle-slider]", root);
     const hudSvg = $("[data-sim-hud-svg]", root);
     const hudCap = $("[data-sim-hud-caption]", root);
     if (!stage || !img || !wash || !layer) return;
 
-    const hasViewPill = Boolean($(`.view-pill[data-view="${state.simView}"]`, root));
-    const view = hasViewPill ? state.simView : "side";
+    const pose = resolveRotationPose(state.simRotY);
+    const view = pose.view;
     const angle = state.simAngle;
     const level = state.simLevel;
     const isLit = level > 0;
+    state.simView = view;
 
     stage.dataset.level = String(level);
     stage.dataset.view = view;
-    img.src = VIEW_IMAGES[view];
+    if (!img.dataset.curView || img.dataset.curView !== view) {
+      img.src = VIEW_IMAGES[view];
+      img.dataset.curView = view;
+    }
+    if (flip) flip.classList.toggle("is-flipped", pose.flipped);
+    if (spin3d) spin3d.style.transform = `perspective(640px) rotateY(${pose.tilt3d.toFixed(1)}deg)`;
+    if (rotLabel) rotLabel.textContent = `${pose.deg}° · ${pose.label}`;
     if (readout) readout.textContent = formatAngleLabel(angle);
     if (slider) slider.value = String(angle);
-
-    $$(".view-pill", root).forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.view === view);
-    });
 
     $$(".dim-btn", root).forEach((btn) => {
       btn.classList.toggle("is-active", Number(btn.dataset.level) === level);
@@ -1332,17 +1339,23 @@
       btn.classList.toggle("is-active", Number(btn.dataset.angle) === angle);
     });
 
-    // Rebuild structural 3D spherical eyeball + eyelid SVG overlay + live cutaway HUD
-    layer.innerHTML = buildEyeLightSvg(view, angle, isLit, uid);
+    // Rebuild structural 3D spherical eyeball + eyelid SVG overlay only when view/angle/lit changes
+    const poseKey = `${view}|${angle}|${isLit}`;
+    if (root.dataset.lastPoseKey !== poseKey) {
+      root.dataset.lastPoseKey = poseKey;
+      layer.innerHTML = buildEyeLightSvg(view, angle, isLit, uid);
+    }
     updateEyeMechHud(hudSvg, hudCap, angle, level, uid);
 
-    // Room directional wash
+    // Room directional wash (respects horizontal mirror flip)
     if (view === "side") {
+      const washX = pose.flipped ? 86 : 14;
       const washY = Math.max(12, Math.min(88, 52 + angle * 0.85));
-      wash.style.background = `radial-gradient(circle at 14% ${washY}%, rgba(255, 232, 133, 0.55) 0%, rgba(246, 201, 69, 0.16) 42%, transparent 72%)`;
+      wash.style.background = `radial-gradient(circle at ${washX}% ${washY}%, rgba(255, 232, 133, 0.55) 0%, rgba(246, 201, 69, 0.16) 42%, transparent 72%)`;
     } else if (view === "semi") {
+      const washX = pose.flipped ? 36 : 64;
       const washY = Math.max(16, Math.min(88, 55 + angle * 0.8));
-      wash.style.background = `radial-gradient(circle at 64% ${washY}%, rgba(255, 232, 133, 0.48) 0%, rgba(246, 201, 69, 0.14) 44%, transparent 72%)`;
+      wash.style.background = `radial-gradient(circle at ${washX}% ${washY}%, rgba(255, 232, 133, 0.48) 0%, rgba(246, 201, 69, 0.14) 44%, transparent 72%)`;
     } else if (view === "front") {
       const washY = Math.max(16, Math.min(88, 56 + angle * 0.8));
       wash.style.background = `radial-gradient(circle at 50% ${washY}%, rgba(255, 232, 133, 0.45) 0%, rgba(246, 201, 69, 0.14) 44%, transparent 72%)`;
@@ -1360,12 +1373,33 @@
   window.syncBoboSimulators = updateSimulator;
 
   $$("[data-sim-root]").forEach((root) => {
-    $$(".view-pill", root).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.simView = btn.dataset.view;
-        updateSimulator();
+    const dragStage = $("[data-sim-drag]", root);
+    if (dragStage) {
+      dragStage.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        e.preventDefault();
+        const startX = e.clientX;
+        const startRot = state.simRotY;
+        dragStage.classList.add("is-dragging");
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          state.simRotY = (((startRot + dx * 0.72) % 360) + 360) % 360;
+          updateSimulator();
+        };
+
+        const onUp = () => {
+          dragStage.classList.remove("is-dragging");
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onUp);
+        };
+
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
       });
-    });
+    }
 
     $$(".dim-btn", root).forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1439,14 +1473,9 @@
       }
     }
 
-    const studioBtn = $("#modal3dStudioBtn");
-    if (studioBtn) {
-      studioBtn.hidden = !product.arSupported;
-    }
-
-    const arExpBtn = $("#modalArExpBtn");
-    if (arExpBtn) {
-      arExpBtn.hidden = !product.arSupported;
+    const modal3dArBtn = $("#modal3dArBtn");
+    if (modal3dArBtn) {
+      modal3dArBtn.hidden = !product.arSupported;
     }
 
     $("#productModal").hidden = false;

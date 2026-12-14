@@ -3398,7 +3398,56 @@ body.is-ar-grabbing {
   background: var(--surface);
 }
 
-/* Modal-hosted Eye-Light & Angle Simulator */
+/* Unified 3D / AR Modal Tabs & Drag-to-Rotate Simulator */
+.bobo-main-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 24px 0;
+  gap: 8px;
+}
+
+.bobo-main-tab {
+  border: 1px solid transparent;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 12px 16px;
+  border-radius: 12px 12px 0 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.bobo-main-tab:hover {
+  color: var(--brown-dark);
+}
+
+.bobo-main-tab.is-active {
+  background: var(--white);
+  color: var(--brown-dark);
+  border-color: var(--border);
+  box-shadow: 0 2px 0 var(--white);
+}
+
+.bobo-exp-tab-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.bobo-exp-tab-pane[hidden] {
+  display: none;
+}
+
+.bobo-exp-tab-pane--ar {
+  background: var(--cream);
+}
+
 .bobo-sim-modal-body {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -3411,7 +3460,68 @@ body.is-ar-grabbing {
   gap: 32px;
 }
 
+.experience-visual[data-sim-drag] {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.experience-visual[data-sim-drag].is-dragging {
+  cursor: grabbing;
+}
+
+.owl-spin3d {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.08s linear;
+  position: relative;
+  z-index: 2;
+}
+
+.owl-flip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.owl-flip.is-flipped {
+  transform: scaleX(-1);
+}
+
+.sim-drag-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  max-width: calc(100% - 24px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.sim-drag-pill strong {
+  color: var(--brown-dark);
+  font-weight: 800;
+}
+
 @media (max-width: 900px) {
+  .bobo-main-tabs {
+    padding: 8px 14px 0;
+  }
   .bobo-sim-modal-body {
     padding: 14px;
   }
