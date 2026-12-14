@@ -278,111 +278,114 @@ a {
   color: var(--brown-dark);
 }
 
-/* Signature Video Ad Section (above #new-products) */
+/* Signature Full-Bleed Video Ad Section (above #new-products) */
 .signature-ad {
-  padding: 26px 0 32px;
-  background: linear-gradient(180deg, #eadbc4 0%, #f3e8d6 100%);
-}
-
-.signature-ad__card {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 34px;
-  align-items: center;
-  background: #2f2017;
-  color: #f8f1e7;
-  border-radius: var(--radius-lg);
-  padding: 26px 28px;
-  box-shadow: 0 18px 40px rgba(48, 30, 18, 0.16);
-}
-
-.signature-ad__copy {
-  padding: 6px 8px;
-}
-
-.signature-ad__eyebrow {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #f6c945;
-  margin-bottom: 10px;
-}
-
-.signature-ad__title {
-  margin: 0 0 12px;
-  font-size: clamp(24px, 2.7vw, 33px);
-  line-height: 1.28;
-  letter-spacing: -0.025em;
-  color: #fffaf2;
-}
-
-.signature-ad__desc {
-  margin: 0 0 22px;
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: #d8c8b6;
-}
-
-.signature-ad__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.signature-ad__actions .btn-primary {
-  background: #f6c945;
-  color: #2f2017;
-  border-color: #f6c945;
-}
-
-.signature-ad__actions .btn-primary:hover {
-  background: #ffd763;
-}
-
-.signature-ad__actions .btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff6e8;
-  border-color: rgba(255, 246, 232, 0.25);
-}
-
-.signature-ad__actions .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.signature-ad__video-wrap {
   position: relative;
-  border-radius: 16px;
+  width: 100%;
+  height: clamp(440px, 62vh, 660px);
   overflow: hidden;
   background: #1a120d;
-  aspect-ratio: 16 / 9;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 .signature-ad__video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
+.signature-ad__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(16, 10, 7, 0.56) 0%, rgba(16, 10, 7, 0.24) 44%, rgba(16, 10, 7, 0.04) 76%, transparent 100%);
+  pointer-events: none;
+}
+
+.signature-ad__overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.signature-ad__copy {
+  max-width: 470px;
+  padding: 6px 0;
+}
+
+.signature-ad__eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffe07d;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.signature-ad__title {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 800;
+  line-height: 1.26;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.88), 0 1px 5px rgba(0, 0, 0, 0.95);
+}
+
+.signature-ad__desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  color: #f9f3ea;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.96);
+}
+
 @media (max-width: 900px) {
   .signature-ad {
-    padding: 18px 0 22px;
+    height: clamp(340px, 52vh, 460px);
   }
-  .signature-ad__card {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 18px;
+  .signature-ad__scrim {
+    background: linear-gradient(180deg, rgba(16, 10, 7, 0.35) 0%, rgba(16, 10, 7, 0.62) 100%);
+  }
+  .signature-ad__overlay {
+    align-items: flex-end;
+    padding-bottom: 52px;
+  }
+}
+
+/* Scroll-Reveal Upward Motion */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
 /* 3. Hero New Products Showcase Carousel */
 .hero-section {
-  background: linear-gradient(180deg, #f3e8d6 0%, #f7f1e6 52%, var(--white) 100%);
-  padding: 20px 0 38px;
+  background: linear-gradient(180deg, #ede1ce 0%, #f7f1e6 52%, var(--white) 100%);
+  padding: 34px 0 38px;
   overflow: hidden;
   border-bottom: 1px solid rgba(235, 228, 218, 0.6);
 }

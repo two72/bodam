@@ -1302,6 +1302,9 @@
         addToCart(btn.dataset.add);
       });
     });
+    if (typeof window.bodamRefreshReveals === "function") {
+      window.bodamRefreshReveals();
+    }
   }
 
   $$("[data-product-open]").forEach((banner) => {
@@ -2377,7 +2380,63 @@
     updateArPlacement();
   }
 
+  // Scroll-Reveal Upward Layer Animations
+  let revealObserver = null;
+  function initScrollReveals() {
+    const staticTargets = [
+      ...$$("#new-products .hero-carousel-wrap"),
+      ...$$(".category-strip .cat-item"),
+      ...$$("#special-gift .section-head"),
+      ...$$("#special-gift .gift-banner"),
+      ...$$("#new-best .section-head"),
+      ...$$("#editorial-lines .editorial-pane"),
+      ...$$(".site-footer .site-footer__inner")
+    ];
+
+    staticTargets.forEach((el, idx) => {
+      el.classList.add("reveal-up");
+      if (el.classList.contains("cat-item")) {
+        el.style.setProperty("--reveal-delay", `${(idx % 5) * 60}ms`);
+      } else if (el.classList.contains("gift-banner") || el.classList.contains("editorial-pane")) {
+        el.style.setProperty("--reveal-delay", `${(idx % 2) * 110}ms`);
+      }
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      $$(".reveal-up").forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -28px 0px" }
+    );
+
+    $$(".reveal-up").forEach((el) => revealObserver.observe(el));
+  }
+
+  window.bodamRefreshReveals = () => {
+    const cards = $$("#productGrid .product-card");
+    cards.forEach((card, idx) => {
+      card.classList.add("reveal-up");
+      card.style.setProperty("--reveal-delay", `${(idx % 4) * 75}ms`);
+      if (revealObserver) {
+        revealObserver.observe(card);
+      } else {
+        card.classList.add("is-revealed");
+      }
+    });
+  };
+
   // Init
+  initScrollReveals();
   renderHero();
   renderProducts();
   renderCart();
